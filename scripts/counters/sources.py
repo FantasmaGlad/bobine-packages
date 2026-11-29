@@ -4,7 +4,7 @@ import time
 import urllib.error
 import urllib.request
 
-from .policy import HOST, github_asset_key, is_counted_tag
+from .policy import HOST, github_asset_key
 
 GRAPHQL_URL = "https://api.cloudflare.com/client/v4/graphql"
 RELEASES_URL = "https://api.github.com/repos/{repo}/releases?per_page=100&page={page}"
@@ -72,11 +72,9 @@ def fetch_github_releases(repo: str, token: str | None = None) -> dict[str, int]
         request = urllib.request.Request(RELEASES_URL.format(repo=repo, page=page), headers=headers)
         releases = read_json(request)
         for release in releases:
-            if release.get("draft") or release.get("prerelease"):
+            if release.get("draft"):
                 continue
             tag = release.get("tag_name", "")
-            if not is_counted_tag(tag):
-                continue
             for asset in release.get("assets", []):
                 files[github_asset_key(tag, asset["name"])] = int(asset["download_count"])
         if len(releases) < 100:
