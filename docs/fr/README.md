@@ -1,40 +1,40 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Icons/os/linux.svg" width="96" height="96" alt="Linux">
+  <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="96" height="96" alt="Bobine">
 </p>
 
 <h1 align="center">bobine-packages</h1>
 
 <p align="center">
-  <b>Dépôts APT, DNF et Pacman signés pour Bobine.</b>
+  Dépôts APT, DNF et pacman signés pour <a href="https://github.com/FantasmaGlad/Bobine">Bobine</a>.
 </p>
 
 <p align="center">
-  <a href="https://packages.bobine.fit/fr/"><b>packages.bobine.fit</b></a> &nbsp;·&nbsp;
-  <a href="https://packages.bobine.fit/bobine.gpg"><b>Clé de signature</b></a> &nbsp;·&nbsp;
-  <a href="../../README.md"><b>English</b></a>
+  <a href="https://packages.bobine.fit/fr/">packages.bobine.fit</a>,
+  <a href="https://packages.bobine.fit/bobine.gpg">Clé de signature</a>,
+  <a href="../../README.md">English</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/FantasmaGlad/bobine-packages/actions/workflows/verify-repo.yml"><img src="https://github.com/FantasmaGlad/bobine-packages/actions/workflows/verify-repo.yml/badge.svg?branch=main" alt="Verify"></a>
 </p>
 
----
-
 ## Clé et canaux
 
-- Clé de signature : https://packages.bobine.fit/bobine.gpg
-- Empreinte : `B77D 96D7 2F84 F36A CAA3 F872 9CBF 497D 829E E15A`
-- Canaux : `stable`, `beta`, `canary` (remplacez `stable` dans les commandes ci-dessous)
+Clé de signature sur [packages.bobine.fit/bobine.gpg](https://packages.bobine.fit/bobine.gpg). Canaux : `stable`, `beta`, `canary` (remplacer `stable` ci-dessous).
+
+```text
+B77D 96D7 2F84 F36A CAA3  F872 9CBF 497D 829E E15A
+```
 
 ## <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Icons/distros/debian.svg" width="20" height="20" valign="middle" alt="Debian"> Debian, Ubuntu (APT)
 
 ```bash
+url=https://packages.bobine.fit
 sudo install -m 0755 -d /etc/apt/keyrings
-curl -fsSL https://packages.bobine.fit/bobine.gpg \
+curl -fsSL "$url/bobine.gpg" \
   | sudo gpg --dearmor --yes -o /etc/apt/keyrings/bobine.gpg
-echo "deb [signed-by=/etc/apt/keyrings/bobine.gpg] \
-https://packages.bobine.fit/debian stable main" \
-  | sudo tee /etc/apt/sources.list.d/bobine.list
+echo "deb [signed-by=/etc/apt/keyrings/bobine.gpg] $url/debian stable main" \
+  | sudo tee /etc/apt/sources.list.d/bobine.list > /dev/null
 sudo apt update && sudo apt install bobine
 ```
 
@@ -55,7 +55,7 @@ curl -fsSL https://packages.bobine.fit/bobine.gpg | sudo pacman-key --add -
 sudo pacman-key --lsign-key B77D96D72F84F36ACAA3F8729CBF497D829EE15A
 ```
 
-Puis ajoutez à `/etc/pacman.conf` :
+Ajouter à `/etc/pacman.conf`, puis lancer `sudo pacman -Syu bobine` :
 
 ```ini
 [bobine]
@@ -63,10 +63,16 @@ SigLevel = Required DatabaseOptional
 Server = https://packages.bobine.fit/arch/stable/$arch
 ```
 
-`sudo pacman -Syu bobine`.
+## Licence
 
----
+Consultation seule, tous droits réservés : [LICENSE](../../LICENSE).
 
-Licence : consultation seule, tous droits réservés ([LICENSE](../../LICENSE)) · Sécurité : [SECURITY.md](../SECURITY.md) · Contribuer : [CONTRIBUTING.md](../CONTRIBUTING.md)
+Signaler une vulnérabilité : [SECURITY.md](../SECURITY.md). Contribuer : [CONTRIBUTING.md](../CONTRIBUTING.md).
 
-<sub>Dépôts liés : [Bobine](https://github.com/FantasmaGlad/Bobine) (application) · [BobineWeb](https://github.com/FantasmaGlad/BobineWeb) (site) · [homebrew-bobine](https://github.com/FantasmaGlad/homebrew-bobine) (tap Homebrew) · Politique de sécurité : [security.bobine.fit](https://security.bobine.fit/fr/), [`/.well-known/security.txt`](https://bobine.fit/.well-known/security.txt)</sub>
+## Dépôts liés
+
+| Dépôt | Contenu |
+| :--- | :--- |
+| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt="Bobine">&nbsp;**[Bobine](https://github.com/FantasmaGlad/Bobine)** | application |
+| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt="BobineWeb">&nbsp;**[BobineWeb](https://github.com/FantasmaGlad/BobineWeb)** | site, [bobine.fit](https://bobine.fit) |
+| <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Images/logo_bobine_icon.png" width="20" height="20" valign="middle" alt="homebrew-bobine">&nbsp;**[homebrew-bobine](https://github.com/FantasmaGlad/homebrew-bobine)** | tap Homebrew macOS |
