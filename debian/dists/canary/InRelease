@@ -5,45 +5,45 @@ Origin: Bobine
 Label: Bobine
 Suite: canary
 Codename: canary
-Date: Sun, 29 Nov 2026 14:44:38 UTC
-Valid-Until: Tue, 29 Dec 2026 14:44:38 UTC
+Date: Sun, 29 Nov 2026 15:49:08 UTC
+Valid-Until: Tue, 29 Dec 2026 15:49:08 UTC
 Architectures: amd64 arm64
 Components: main
 Description: Depot officiel Bobine - Canal Canary (Rolling)
 MD5Sum:
- 1544c906b158724d777d543b39a24b01 1517 main/binary-amd64/Packages
- 7b5d8fae4c7b2e1d7f3158ab5a54ae14 899 main/binary-amd64/Packages.gz
+ 3435d0349b609829a27a4bf248110c49 1517 main/binary-amd64/Packages
+ 7d45178bd38e065fbea88bd12323563c 898 main/binary-amd64/Packages.gz
  e7cd5c2534ef09e46cdc4a88e1d14f8a 141 main/binary-amd64/Release
- 23434536083d455d0b9d304a77544aef 1517 main/binary-arm64/Packages
- 3f13de840fc190f90327600e9097975b 900 main/binary-arm64/Packages.gz
+ 7c828733e50f044e9e9186c46319daec 1517 main/binary-arm64/Packages
+ a62bf9c02e5f99d02b4fa8fcd9f0e7dc 900 main/binary-arm64/Packages.gz
  8bc53c1ca043ee20cf577e4ad8b9a6d5 141 main/binary-arm64/Release
 SHA1:
- 5c458d1db870d458d90bda7a8b26a767c68521b4 1517 main/binary-amd64/Packages
- 408e3567bca7058fcbe7c579616aff1c16cc922a 899 main/binary-amd64/Packages.gz
+ f589eca3c3466d2ba72f68c22f74c1006263f7d4 1517 main/binary-amd64/Packages
+ 91cb54a6832476bb5532fae9246f0ea359e82713 898 main/binary-amd64/Packages.gz
  6af6be6aabbe342f577a9a459a3c2692f7f80be1 141 main/binary-amd64/Release
- 8d64d27c5ffc78b3d2a1b3febe00960efca8b8c7 1517 main/binary-arm64/Packages
- 5d87e2a6a2c404369d875d26e3dc4d41708d25cb 900 main/binary-arm64/Packages.gz
+ 2d36f49a9d7fdb45230a91e84e7d8df8ba23b818 1517 main/binary-arm64/Packages
+ 8b8c2e5347f3ae9f5f3e4f8083e2870bf65b42e4 900 main/binary-arm64/Packages.gz
  12c06aee73de290010b33860a1b7e5ba01440ac5 141 main/binary-arm64/Release
 SHA256:
- c0a8e7170c3d74683f722240c74f51a64de1715f6cff8dcb91e66b5547cdca12 1517 main/binary-amd64/Packages
- 896caa3923ae36ed9f2d72cffd7540590c8a4fc2111dce295b78954aae7abc43 899 main/binary-amd64/Packages.gz
+ 75093492cb24f1412f50c645eb7a26763b71efe3f7b7fc30e746e937e5a43f33 1517 main/binary-amd64/Packages
+ 9c73be2c2e9e0f69c7e1e46fdf2d1d79bf9986552463d5d14fdc30a0a7edbfae 898 main/binary-amd64/Packages.gz
  57d80c0960f88db861e5c92edbfcadcb75935c3b0dcfa03b815364830ad95c2a 141 main/binary-amd64/Release
- aed4b0adbcf6aa9748401ac60b51711c3e2be3571849aef2baf918220d290a4a 1517 main/binary-arm64/Packages
- ba2e0430038937f6bc570c840842b1383dfd43cf96e515c1dde4d9fcff63df9d 900 main/binary-arm64/Packages.gz
+ 579cd81611799efdb19d6f693f66ad2bab076df0e8c0a1bff5363c8679705d85 1517 main/binary-arm64/Packages
+ 7a6fb13bf49b23f14e55f36b1d1fe72a80fce1008bece05a780d931748871b43 900 main/binary-arm64/Packages.gz
  77893804462ad43e40f09d55233a09b9c2c34ffda73f003a14da0ce0cd92654c 141 main/binary-arm64/Release
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEElBtvUmpyWfRpTPS8G10YqXb6rRUFAmsMOlYACgkQG10YqXb6
-rRXy7g//ZWTYxsdhRCB6nsIxBNkkFqT5G4+Wupap/Z5a8DCrAwtO2AQBuLQH2qdk
-fSy0br2+iNpckG+1tW/4sAxOpxNA/rtgo8ouTqHt4WQ+Fa+0cUHtH0CWqOpWgyYA
-xl9KCJ6sfuALruaO2zO1tYPB8ZV+mzlUbe/IaW7fQx+rD3+d3cLxvVA4NxgnkXSf
-nBGSRYlrUqnS5XOAhVVHkjxaOSMB7o+ygpEE8+ZANd3L5Ln3vTnZxbgznquHDCcK
-/7MecfhEH15rOxJQQdvwKl70dJ8RezfCrvcGh4IdspqBTNHxZWjNK0py/SIH/T34
-FVEJ8jAKwTOhdBkQCtMOV+gfjw/HxLtBehcGm8zdkPe7vDBZUFDfdOHsvCjVGzIJ
-8wL7b+z9w9Zazu41M8bLkg7Vc7oaDnsQE335qp2plBAYBsVyEOMPWxxEJ/sWSpD8
-kk/hudasrfBlu14z1uafG/5+2QDTrAGpABaSQ8WkEoHqvuMwFuMaMytDms+lKtSd
-IABv9wEsVMf1l9txptXNrqZrGhw/uqqrv9mWehryvbAB6Fb+dSSQYV7L083k8EXu
-TTnsJVW1M5W75MlrLyZBXVFhFwBpBslYsVKUkZKKKav2YwKueUMb9BzHH13oE1u7
-X8lRFVJ6sXiIhNqHG5tq6VB9ytKM0J5JhoNcvngSelJLIES+Ni8=
-=DEqB
+iQIzBAEBCgAdFiEElBtvUmpyWfRpTPS8G10YqXb6rRUFAmsMSXQACgkQG10YqXb6
+rRVEPg/+OnEsACc6pQLgowCQRVQD24KKDVIz5UnvYccr22wVIHV4/mEIK63I9PGp
+DAUf3CsWfBjwxS5XdA6sDyE0lwHcw9PjsG10lUbnKibb9uuALk/WRdsQUWwIrVsU
+Q+qlRShNI90bIDgOssjvK5H0+fXpf9Auly1K1m/aEPqadjfxhbT61EgSfOnPE0mW
+m0qMaaVEitYFl8RaSzWLZW2JJh4E62G72pzdD5kV24NdoC80NSbmkDtUhMTMIt0a
+b10AXN6MWbbXLPbVkQSICOA/Dk/8oniOMwqHTZF/1wl6Xf9OzpZFOLmghaWowNF5
+BDt1foNFV3VnnK4Wc386ZVXmYiNG60DVMIMe7xNOn51cPFR5g6lYhDcBveHaS4I3
+6WGDs9/p7wpOQSqibe8fMtd69ikUKNr/hAu1aDUD5aDMTtWWxZBtLjv7nPBGRdbj
+u6OWRuMC6/31j5+gBt/Wf0QoFoiWWaD4VbLCUAZubrybg8B2QDxOmSGLNvzxCfLZ
+bJ4J0lekTTrV1afSS/6mgP94vdu9kgbv1LdNnWRI82zU8hFqQOVDCAJXaddPq0HV
+iSp4qwkvHtEqPGc9YQjDFhucVB2tOpg4WgoOY+xVn1Ibc6oZI03HlM93444qWIj9
+67qWLVdi7j8kaE63CvxRYTZfCC+ZWePNxAmZGaUVJjkhtLxVok4=
+=PNXi
 -----END PGP SIGNATURE-----
