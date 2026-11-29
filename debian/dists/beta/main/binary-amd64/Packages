@@ -31,26 +31,3 @@ Description: Video and audio playout for gyms and fitness studios
  Licence: GNU AGPL v3.0 or later. Source code: https://github.com/FantasmaGlad/Bobine
 Installed-Size: 82604
 
-Package: bobine-deploy
-Version: 0.1.0
-Architecture: amd64
-Homepage: https://bobine.fit
-Maintainer: FantasmaGlad <security@bobine.fit>
-Installed-Size: 21010
-Depends: libc6 (>= 2.39)
-Recommends: libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libxcursor1, libxi6, libxrandr2
-Conflicts: bobine-assistant
-Replaces: bobine-assistant
-Priority: optional
-Section: utils
-Filename: pool/main/b/bobine-deploy/bobine-deploy_0.1.0_amd64.deb
-Size: 5643376
-SHA256: fe1733cbaf535d9a21f35c3e5f9163071870db22a799799a9c435b0f2f528290
-SHA1: 3f45814bf5571c22f969417221bd86ffd8b6752d
-MD5sum: 916f0124e425818d91b606092a0b615d
-Description: Installer et maintenir Bobine sur les machines du réseau, en interface
- graphique, en ligne de commande ou par JSON-RPC.
- Trouve les machines du réseau local, s'y connecte en SSH, vérifie le
- matériel et installe Bobine. Interface graphique, ligne de commande et
- JSON-RPC sur stdio.
-

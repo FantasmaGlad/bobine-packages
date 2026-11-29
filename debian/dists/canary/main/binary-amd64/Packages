@@ -1,5 +1,5 @@
 Package: bobine
-Version: 6.0.0~0.canary.1164
+Version: 6.0.0~0.canary.1166
 Architecture: amd64
 Maintainer: FantasmaGlad <clement.barillot@bobine.fit>
 Depends: libc6 (>= 2.38), ffmpeg, polkitd, dbus-user-session
@@ -9,11 +9,11 @@ Bugs: https://github.com/FantasmaGlad/Bobine/issues
 Vcs-Browser: https://github.com/FantasmaGlad/Bobine
 Priority: optional
 Section: video
-Filename: pool/main/b/bobine/bobine_6.0.0~0.canary.1164_amd64.deb
-Size: 40202154
-SHA256: d3622d3de63e6d198660dfb539f099d8c4094e539b53df76355fcfc8b9a39ef1
-SHA1: 3a8b483d348823123c6fce3527a2875ce7ec8ee2
-MD5sum: 00090193a22be5bf28902034226857a7
+Filename: pool/main/b/bobine/bobine_6.0.0~0.canary.1166_amd64.deb
+Size: 40202946
+SHA256: 2a28a24150bb045b5bda7f02a6d1fb343f9bc47ae3f21b33d9b11d295e340a1e
+SHA1: 8fb09c643e208128edfc352ae80de11a9152b63c
+MD5sum: 6580cd2759249fb14574d37c634ae07a
 Description: Video and audio playout for gyms and fitness studios
  Bobine plays planned classes on the studio screen, offers a self-service
  cinema kiosk and background radio, and is driven from a phone or a browser
@@ -30,27 +30,4 @@ Description: Video and audio playout for gyms and fitness studios
  .
  Licence: GNU AGPL v3.0 or later. Source code: https://github.com/FantasmaGlad/Bobine
 Installed-Size: 83188
-
-Package: bobine-deploy
-Version: 0.1.0
-Architecture: amd64
-Homepage: https://bobine.fit
-Maintainer: FantasmaGlad <security@bobine.fit>
-Installed-Size: 21010
-Depends: libc6 (>= 2.39)
-Recommends: libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libxcursor1, libxi6, libxrandr2
-Conflicts: bobine-assistant
-Replaces: bobine-assistant
-Priority: optional
-Section: utils
-Filename: pool/main/b/bobine-deploy/bobine-deploy_0.1.0_amd64.deb
-Size: 5643376
-SHA256: fe1733cbaf535d9a21f35c3e5f9163071870db22a799799a9c435b0f2f528290
-SHA1: 3f45814bf5571c22f969417221bd86ffd8b6752d
-MD5sum: 916f0124e425818d91b606092a0b615d
-Description: Installer et maintenir Bobine sur les machines du réseau, en interface
- graphique, en ligne de commande ou par JSON-RPC.
- Trouve les machines du réseau local, s'y connecte en SSH, vérifie le
- matériel et installe Bobine. Interface graphique, ligne de commande et
- JSON-RPC sur stdio.
 
