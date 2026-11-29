@@ -1,0 +1,79 @@
+name: Download counters
+
+on:
+  schedule:
+    - cron: "23 2 * * *"
+  pull_request:
+    paths:
+      - "scripts/count-downloads.py"
+      - "scripts/counters/**"
+      - ".github/workflows/compteurs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compteurs
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Counter unit tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run unit tests
+        working-directory: scripts
+        run: python3 -m unittest discover -s counters -p "test_*.py" -q
+
+  count:
+    name: Update daily ledger
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Update compteurs branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BOBINE_REPOSITORY: ${{ github.repository_owner }}/Bobine
+          CLOUDFLARE_ANALYTICS_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
+          CLOUDFLARE_ZONE_ID: ${{ vars.CLOUDFLARE_ZONE_ID }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          ledger=$(mktemp -d)
+          git -C "$ledger" init -q
+          git -C "$ledger" remote add origin "https://github.com/$REPO"
+          if git -C "$ledger" fetch -q --depth 1 origin compteurs; then
+            git -C "$ledger" checkout -q -b compteurs FETCH_HEAD
+          else
+            git -C "$ledger" checkout -q --orphan compteurs
+          fi
+          flags=()
+          if [ -z "${CLOUDFLARE_ANALYTICS_TOKEN:-}" ]; then
+            echo "::notice::CLOUDFLARE_ANALYTICS_TOKEN absent, counting GitHub releases only until configured"
+            flags+=(--github-only)
+          fi
+          python3 scripts/count-downloads.py "$ledger" "${flags[@]}"
+          git -C "$ledger" add -A
+          if git -C "$ledger" diff --cached --quiet; then
+            exit 0
+          fi
+          git -C "$ledger" -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "chore(counters): update daily download ledger"
+          git -C "$ledger" push -q origin HEAD:compteurs
