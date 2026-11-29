@@ -1,5 +1,5 @@
 {
-  "verified_at": 1795954325,
+  "verified_at": 1795955513,
   "versions": {
     "apt/stable/amd64": [
       "5.2.2"
@@ -38,22 +38,22 @@
       "5.2.0beta.655-1"
     ],
     "apt/canary/amd64": [
-      "6.0.0~0.canary.1168"
+      "6.0.0~0.canary.1170"
     ],
     "apt/canary/arm64": [
-      "6.0.0~0.canary.1168"
+      "6.0.0~0.canary.1170"
     ],
     "dnf/canary/x86_64": [
-      "6.0.0-0.1.canary.1168"
+      "6.0.0-0.1.canary.1170"
     ],
     "pacman/canary/x86_64": [
-      "6.0.0alpha.1168-1"
+      "6.0.0alpha.1170-1"
     ],
     "dnf/canary/aarch64": [
-      "6.0.0-0.1.canary.1168"
+      "6.0.0-0.1.canary.1170"
     ],
     "pacman/canary/aarch64": [
-      "6.0.0alpha.1168-1"
+      "6.0.0alpha.1170-1"
     ]
   }
 }
