@@ -5,7 +5,7 @@
 <h1 align="center">bobine-packages</h1>
 
 <p align="center">
-  <b>Dépôts APT, DNF et Pacman signés pour Bobine ; APT et DNF servent aussi Bobine Deploy.</b>
+  <b>Dépôts APT, DNF et Pacman signés pour Bobine.</b>
 </p>
 
 <p align="center">
@@ -63,10 +63,10 @@ SigLevel = Required DatabaseOptional
 Server = https://packages.bobine.fit/arch/stable/$arch
 ```
 
-`sudo pacman -Syu bobine`. Bobine Deploy (installation à distance) est servi par les seuls dépôts APT et DNF : remplacez `bobine` par `bobine-deploy`.
+`sudo pacman -Syu bobine`.
 
 ---
 
 Licence : consultation seule, tous droits réservés ([LICENSE](../../LICENSE)) · Sécurité : [SECURITY.md](../SECURITY.md) · Contribuer : [CONTRIBUTING.md](../CONTRIBUTING.md)
 
-<sub>Dépôts liés : [Bobine](https://github.com/FantasmaGlad/Bobine) (application) · [bobine-deploy](https://github.com/FantasmaGlad/bobine-deploy) (installation à distance) · [BobineWeb](https://github.com/FantasmaGlad/BobineWeb) (site) · [homebrew-bobine](https://github.com/FantasmaGlad/homebrew-bobine) (tap Homebrew) · Politique de sécurité : [security.bobine.fit](https://security.bobine.fit/fr/), [`/.well-known/security.txt`](https://bobine.fit/.well-known/security.txt)</sub>
+<sub>Dépôts liés : [Bobine](https://github.com/FantasmaGlad/Bobine) (application) · [BobineWeb](https://github.com/FantasmaGlad/BobineWeb) (site) · [homebrew-bobine](https://github.com/FantasmaGlad/homebrew-bobine) (tap Homebrew) · Politique de sécurité : [security.bobine.fit](https://security.bobine.fit/fr/), [`/.well-known/security.txt`](https://bobine.fit/.well-known/security.txt)</sub>
