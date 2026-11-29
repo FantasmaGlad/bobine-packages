@@ -18,7 +18,7 @@ MAX_PAGES = 100
 CLOUDFLARE_QUERY = (
     "query($zone: String!, $day: Date!) { viewer { zones(filter: {zoneTag: $zone}) { "
     f'httpRequestsAdaptiveGroups(limit: {GROUP_LIMIT}, filter: {{date: $day, clientRequestHTTPHost: "{HOST}"}}) '
-    "{ count dimensions { clientRequestPath edgeResponseStatus } } } } }"
+    "{ count dimensions { clientRequestPath edgeResponseStatus clientRequestHTTPMethodName } } } } }"
 )
 
 

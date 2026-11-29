@@ -17,7 +17,11 @@ def count_groups(groups: list[dict]) -> dict[str, int]:
     counts = dict.fromkeys(CHANNEL_NAMES, 0)
     for group in groups:
         dimensions = group["dimensions"]
-        channel = classify_request(dimensions["clientRequestPath"], dimensions["edgeResponseStatus"])
+        channel = classify_request(
+            dimensions["clientRequestPath"],
+            dimensions["edgeResponseStatus"],
+            dimensions["clientRequestHTTPMethodName"],
+        )
         if channel:
             counts[channel] += int(group["count"])
     return counts

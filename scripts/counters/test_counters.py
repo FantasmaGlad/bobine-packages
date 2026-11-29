@@ -12,8 +12,11 @@ from unittest import mock
 from counters import aggregate, cli, policy, sources
 
 
-def cf_group(path: str, status: int, count: int) -> dict:
-    return {"count": count, "dimensions": {"clientRequestPath": path, "edgeResponseStatus": status}}
+def cf_group(path: str, status: int, count: int, method: str = "GET") -> dict:
+    return {
+        "count": count,
+        "dimensions": {"clientRequestPath": path, "edgeResponseStatus": status, "clientRequestHTTPMethodName": method},
+    }
 
 
 class PolicyTests(unittest.TestCase):
@@ -43,7 +46,14 @@ class PolicyTests(unittest.TestCase):
         ]
         for path, status, expected in cases:
             with self.subTest(path=path, status=status):
-                self.assertEqual(policy.classify_request(path, status), expected)
+                self.assertEqual(policy.classify_request(path, status, "GET"), expected)
+
+    def test_only_a_get_is_a_download(self):
+        path = "/debian/pool/main/b/bobine/bobine_5.2.2_amd64.deb"
+        for method in ("HEAD", "OPTIONS", "POST"):
+            with self.subTest(method=method):
+                self.assertIsNone(policy.classify_request(path, 200, method))
+        self.assertIsNone(policy.classify_request("/dl/site/V6.0.0/Bobine-6.0.0.dmg", 302, "HEAD"))
 
     def test_github_assets_and_keys(self):
         asset_cases = [
@@ -79,6 +89,7 @@ class AggregateTests(unittest.TestCase):
             cf_group("/dl/site/V5.2.2/Bobine-Setup-5.2.2.exe", 302, 7),
             cf_group("/dl/homebrew/V5.2.2/Bobine-5.2.2.dmg", 302, 4),
             cf_group("/index.html", 200, 99),
+            cf_group("/debian/pool/main/b/bobine/bobine_5.2.2_amd64.deb", 200, 6, "HEAD"),
         ]
         day_counts = aggregate.count_groups(groups)
         merged = aggregate.merge_github_counts(
@@ -120,6 +131,15 @@ class SourceAndCliTests(unittest.TestCase):
         with mock.patch.object(urllib.request, "urlopen", return_value=mock.MagicMock(__enter__=lambda s: oversized)):
             with self.assertRaises(ValueError):
                 sources.fetch_json(request)
+
+    def test_cloudflare_day_asks_for_the_request_method(self):
+        groups = [cf_group("/debian/pool/main/b/bobine/bobine_5.2.2_amd64.deb", 200, 6, "HEAD")]
+        response = {"data": {"viewer": {"zones": [{"httpRequestsAdaptiveGroups": groups}]}}}
+        with mock.patch.object(sources, "read_json", return_value=response) as read:
+            self.assertEqual(sources.fetch_cloudflare_day("zone", "token", "2026-11-28"), groups)
+        query = json.loads(read.call_args.args[0].data)["query"]
+        self.assertIn("clientRequestHTTPMethodName", query)
+        self.assertEqual(aggregate.count_groups(groups)["apt"], 0)
 
     def test_github_release_counts_all_published_releases_and_writes_raw_badge(self):
         releases = [
