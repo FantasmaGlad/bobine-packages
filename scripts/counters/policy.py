@@ -6,6 +6,7 @@ SAMPLED = ("total", "raw", "repositories", "channels")
 REPOSITORIES = ("apt", "dnf", "pacman")
 CHANNEL_NAMES = ("apt", "dnf", "pacman", "site", "homebrew", "script")
 GITHUB_TYPES = ("installer", "package", "android")
+COUNTED_METHOD = "GET"
 
 STABLE_TAG_RE = re.compile(r"^V\d+\.\d+\.\d+$")
 PROGRAM_PATTERN = (
@@ -35,7 +36,9 @@ GITHUB_ASSET_RULES = {
 }
 
 
-def classify_request(path: str, status: int) -> str | None:
+def classify_request(path: str, status: int, method: str) -> str | None:
+    if method != COUNTED_METHOD:
+        return None
     for name, (expected_status, pattern) in CHANNEL_RULES.items():
         if status == expected_status and pattern.fullmatch(path):
             return name
