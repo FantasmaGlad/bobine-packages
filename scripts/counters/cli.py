@@ -32,6 +32,7 @@ def write_outputs(ledger_dir: Path, summary: dict) -> None:
     write_json(ledger_dir / "telechargements.json", summary, indent=2)
     channels = summary["channels"]
     badges = {
+        "raw": ("Downloads", summary["raw"]),
         "total": ("Downloads", summary["total"]),
         "releases": ("Downloads", summary["github"]["all_files"]),
         "homebrew": ("Homebrew downloads", channels["homebrew"]),
