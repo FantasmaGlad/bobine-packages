@@ -25,7 +25,7 @@ class PolicyTests(unittest.TestCase):
             ("/debian/pool/main/b/bobine/bobine_5.2.2_amd64.deb", 200, "apt"),
             ("/debian/pool/main/b/bobine/bobine_6.0.0_arm64.deb", 200, "apt"),
             ("/debian/pool/main/b/bobine/bobine_6.0.0~0.canary.1170_amd64.deb", 200, "apt"),
-            ("/debian/pool/main/b/bobine-deploy/bobine-deploy_0.1.0_amd64.deb", 200, None),
+            ("/debian/pool/main/o/other/other_0.1.0_amd64.deb", 200, None),
             ("/debian/pool/main/b/bobine/bobine_6.0.0_amd64.deb", 304, None),
             ("/debian/dists/stable/InRelease", 200, None),
             ("/fedora/stable/x86_64/bobine-5.2.2-1.x86_64.rpm", 200, "dnf"),
