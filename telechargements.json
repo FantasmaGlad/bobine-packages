@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "sampled": [
+    "total",
+    "raw",
+    "repositories",
+    "channels"
+  ],
+  "counted_until": null,
+  "total": 0,
+  "raw": 0,
+  "github": {
+    "total": 0,
+    "installer": 0,
+    "package": 0,
+    "android": 0,
+    "all_files": 0
+  },
+  "repositories": 0,
+  "channels": {
+    "apt": 0,
+    "dnf": 0,
+    "pacman": 0,
+    "site": 0,
+    "homebrew": 0,
+    "script": 0
+  }
+}
