@@ -1,0 +1,8 @@
+{
+  "apt": 6,
+  "dnf": 1,
+  "pacman": 1,
+  "site": 0,
+  "homebrew": 0,
+  "script": 0
+}
