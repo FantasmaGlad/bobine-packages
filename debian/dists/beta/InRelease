@@ -5,8 +5,8 @@ Origin: Bobine
 Label: Bobine
 Suite: beta
 Codename: beta
-Date: Sun, 29 Nov 2026 17:32:30 UTC
-Valid-Until: Mon, 29 Nov 2027 17:32:30 UTC
+Date: Mon, 30 Nov 2026 15:35:37 UTC
+Valid-Until: Tue, 30 Nov 2027 15:35:37 UTC
 Architectures: amd64 arm64
 Components: main
 Description: Depot officiel Bobine - Canal Beta (Curated)
@@ -33,17 +33,17 @@ SHA256:
  4a8e6c481a0ff602746afe2e0c0b0b3ecacb56be5aa842b98991ad8640bb85a9 137 main/binary-arm64/Release
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEElBtvUmpyWfRpTPS8G10YqXb6rRUFAmsMYa4ACgkQG10YqXb6
-rRWvqQ//VKjIYTWfp+qZLVMGCsrQZ9g0sKs20s3/lB+ASG8VvIy65BllRPIhJka4
-C8yxKJrDadQT/qykfoaCDX5AkAr+6If+KtCdOnfJrtIpQGo4WEaHTA6WMaZmnw5T
-Pgo7q/dKRhOn5VTpUxhhzR2Vl/Dw39LGTgXGGVVKz3zBeyXS34OtV7HjqgotjRpM
-aJYB9zIb4b4eGxVSyge5ZIL8pkhrbyg2kZyImSQ/f9TBV/qa5hfutA/fIWp0NB2X
-QPNWxx8FtBFvK02GppkNrRcy7N+EmJhU8WRSdT41NMDbLc8csuBmR2YDo/A4iggr
-xXKS68ZGdTNeMgnZR9PPALlbQwTqVCgiLGOx+ueZy1tljS6TfVYdzyQ62kF42QxK
-s/RLxMBAyxQ4iiqLpB6/0mZalDsx3ExAIe7aQPx2Orkfw/vb1bXSohL8lMPWXzZS
-oXakFD7ClyP9cvopZOlOtYSEMPPMzLbQknI2ZYAtqK8gV2SJOXMmS8vtZo/vUnj+
-3gb1NSgk0GDatBAPCdvMeG/2KicPsrHrspRIkOjLrkxqlKyWOypBTClNlFFY96FB
-DtrIrpDdmXwAanDIXUvtCqGAScswLYQpmA/mTRDabsfp9/28ko89OTmlVoYlRzmh
-O7BR40Di7rIp6vOdbQOhMPrFbkWRu1MK/Rseo95AhP3CcRQ64SQ=
-=4V4c
+iQIzBAEBCgAdFiEElBtvUmpyWfRpTPS8G10YqXb6rRUFAmsNl8kACgkQG10YqXb6
+rRXzVA/+L1YcR085c1lb/FoCc1zp1LcdpT4u36c48fwwb8WrgAwVZRCYjv2GloDt
+leVHjuDiXMG2NXmi1GvhSGSTi5/j//ntibUZUUbcy/Goh3PTPnAO2svRFNr3X9xk
+BK7Uuwlef48NyWumhXJsjsEfk0PmNH751jOCS+pnBDqLGRCxyk1jwq0ixlS7u13L
+gzy+neeGutbFE6ibVyUHpDBAEh8q0hw4KMZClj34RHqaaCulALe3LihB1wjuOQ4d
+x1923EeHHHzbMQJymfbIdCJCsvHQNrFxiKFqcKj8/wtzUe85zUQ0zSdOREMHOf2T
+wDuIeQrJwPsIfoS+blLjvMSHqdahF0UP8Nte7uv8KwtVQwULn3kuWkQzByD5ZgiA
+DW8vg2AftmYBduhnr8X7EDzC4ORUyMfo55Fd+DkUBenFGp6tauqnSGM0mWYjlCX0
+yADsY+miCYSp9RFA1Vkk410X4O+RNZCWmwzynEcrTc6toylrm+DT8c33H7lfverZ
+Uqxb2RmS3aUbe/DHOPAqR7WBj6PBnaocUl/jb/2Sp2qpUhsbBvYmnoQDUozqeLFG
+J2xcDhxnhrHKVfZDpn1zc39876s3pQ6C3Nwo1tfOEvq/woXiYblbuUjaIBLGJ6kt
+N3FkoVHkMcbwDBw1uKUb37U6hwj56G2rLCX6eUkAr6HyR0DrstQ=
+=oXjl
 -----END PGP SIGNATURE-----

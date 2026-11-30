@@ -5,8 +5,8 @@ Origin: Bobine
 Label: Bobine
 Suite: stable
 Codename: stable
-Date: Sun, 29 Nov 2026 16:54:29 UTC
-Valid-Until: Mon, 29 Nov 2027 16:54:29 UTC
+Date: Mon, 30 Nov 2026 15:35:37 UTC
+Valid-Until: Tue, 30 Nov 2027 15:35:37 UTC
 Architectures: amd64 arm64
 Components: main
 Description: Depot officiel Bobine - Canal Stable
@@ -33,17 +33,17 @@ SHA256:
  bb3e672fd2679a5a4269d88688b17af0afa162ecdeef0b7864f22b0dde009a6f 131 main/binary-arm64/Release
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEElBtvUmpyWfRpTPS8G10YqXb6rRUFAmsMWMUACgkQG10YqXb6
-rRUmEQ/8CYZOLuR2Zml6C1gc2LM8St6kl7/1jqDtaxNbPA16vwHD9DAmPD/UcGX6
-YcC5oKhfNRBJtz9iKA9lDwh1L8Jy0Ydhe9jDmrxmFB6FB60XNH825Rp73HFsw1Jg
-FIbTUNEC3l2yesMJFXiBaFJFycdmJOl7cmfM4XLFDkKRUY6fN06ppPzOopWIpdat
-P9bO7J6ubqdcvBa5tmtz5Cnv4hjdP/NGdtKtWxk53V/BqyCqbelJz0VSryoHfnHw
-M4Hi/ew9sW+xuJE5Z8OL0FgbuiJNtmXnOKiITQLeLS/IVzie7tYFxxn3Za4mIRxn
-diG00RsAOJgIv1znBu1ORXLcL51iJEjiNTCN0A8Q7AyckqpKJKM12/wakAtEvwPt
-LNeriM6XswcIVoPhCI1j/J2uOnp2F+K4vbXX4TDkKXFDdANsJbjtRGaJg+bGQ92l
-oTfsGTyIr3DMB/hE5+UWsxVHsWEyPrUBa7IDOEUQMiLg/FtWE6iAaolz0SF21l96
-q44vDzGu3WDNOpCZx+nylGjGG5zafsXqOd0FVvtgyloYacFRZk1WfxfY3e1+hKip
-ZGJzMjMYFa0IvrK38XnW+NH43FfwzZF/26vQRW5p/ael1yC1z6PNTwXPPSINOVC8
-yb+cfxkVe0LN3Q8E8aO9S5jkxtVuUbkDFIy/7I0TaoQlCnRP6FQ=
-=J34u
+iQIzBAEBCgAdFiEElBtvUmpyWfRpTPS8G10YqXb6rRUFAmsNl8kACgkQG10YqXb6
+rRVhew//epSn+DE9wWLV4GkmaxSCdm9dc8h6sHCtMheMmWP4mTODUWCELMSGtR5x
+YZrxsMdh7u4hEiQGciqyyaSwel4WLzC0epKYtWAxWuzyerBae3pJCOKiyeucRDb2
+Nz7MpzMkxSohvQuEDn2d/wMLoV2oCGZNxqgPEw1zEj7wbqgH/wriY7ZCMN5ZVlMr
+Mx6ItEF7YyhFgzrr/3BPsKUXe8lBzkcu5QPFlkr+c3cnwb4D9zbJTgdDBiOvk9pB
+ZEa2/RGEwa7pB0C9sT/gSJcAlwSfCxdps08buVQZnS4s+qozTTSt5Z8asW0YwpnY
+6aMXDzavHc5q+suGWra8S59veXRRX17G0xX0g96vTrJ1y/CS2GaLza1p7Aba5zaN
+kwvnl1zps5DWCUEXrHfM2SjyBMetNxzgmiffAb2Y82vRwTS61d0EE2dOopgKj0AX
+bV0ftZ1QVNTAXxtGthHUe5wO+Qh6wEmjKtOi9jxtQNeChjP7FspU4IdU7a3LytsW
+Hx1KmyrABC6MLz8f4GhYj0GkJzWoKBIV0uDkopcLQVpirD8YlqlUIs1DcDtYn3bZ
+kI1NcSEbWCtrqLbbhiFq05x2nMVF/MM0Y9v2DspSV0F3ID0tfxa7SZREupfwVUWp
+jBl26YHnnjOuQf4rkD7JxhR+u0s7V/VhfZyj4r9qpLwM1XvbzNI=
+=N/qO
 -----END PGP SIGNATURE-----
