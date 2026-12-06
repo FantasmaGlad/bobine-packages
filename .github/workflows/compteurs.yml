@@ -14,8 +14,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: compteurs
-  cancel-in-progress: false
+  group: compteurs-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
