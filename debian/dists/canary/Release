@@ -2,29 +2,29 @@ Origin: Bobine
 Label: Bobine
 Suite: canary
 Codename: canary
-Date: Mon, 07 Dec 2026 01:03:10 UTC
-Valid-Until: Wed, 06 Jan 2027 01:03:10 UTC
+Date: Mon, 07 Dec 2026 08:55:54 UTC
+Valid-Until: Wed, 06 Jan 2027 08:55:54 UTC
 Architectures: amd64 arm64
 Components: main
 Description: Depot officiel Bobine - Canal Canary (Rolling)
 MD5Sum:
- 2c7b7fac7bc6186cbb7b77d2ee124327 1517 main/binary-amd64/Packages
- 0942bd027f0aaec89c20dfd22c7deaf6 898 main/binary-amd64/Packages.gz
+ f92a96fcc709572d3fd6638dd1d2c778 1517 main/binary-amd64/Packages
+ fdb65e2d00224f1ba07312505a9a8560 899 main/binary-amd64/Packages.gz
  e7cd5c2534ef09e46cdc4a88e1d14f8a 141 main/binary-amd64/Release
- a9320af56b6a8e3116b3d74ff2386685 1517 main/binary-arm64/Packages
- 136af8acff388d9156e902b70dd75271 900 main/binary-arm64/Packages.gz
+ 662a79773880c4f2782a9f00f6597437 1517 main/binary-arm64/Packages
+ 5a30657b882dd484d79a66804e595c2b 901 main/binary-arm64/Packages.gz
  8bc53c1ca043ee20cf577e4ad8b9a6d5 141 main/binary-arm64/Release
 SHA1:
- 965bbf3fb92112ea4c4c3ab116a1e9fec1445439 1517 main/binary-amd64/Packages
- e74276aa1933dbb65407b569e90eb34a54d4cb47 898 main/binary-amd64/Packages.gz
+ 50813a57cca80c237ffa67f318ead234ac67dc33 1517 main/binary-amd64/Packages
+ f7b2ae42228af3d64729e70d445becf3c7e858b9 899 main/binary-amd64/Packages.gz
  6af6be6aabbe342f577a9a459a3c2692f7f80be1 141 main/binary-amd64/Release
- 436e62716f9321a79eb94b8cbecc52ff496d5644 1517 main/binary-arm64/Packages
- b96cbe20b063ac7abed6dfb5d4a0fca617c4f3dc 900 main/binary-arm64/Packages.gz
+ e23dfd5736347f3fc571355c9aa431c41653d219 1517 main/binary-arm64/Packages
+ 5daecfc5816de630f8e5c7e56df15d395de2dce0 901 main/binary-arm64/Packages.gz
  12c06aee73de290010b33860a1b7e5ba01440ac5 141 main/binary-arm64/Release
 SHA256:
- e55a7fd07b285744b72c8f7908a06806be11a09bfe14390e9e17f88bc1cd5148 1517 main/binary-amd64/Packages
- 3ffdb8194003e2ebdc98207e7fed0a0e623bf80cd47d1a4a31330a85c1f275c3 898 main/binary-amd64/Packages.gz
+ 46b1a00251c2d0c9553a64c54c57984de06a067d68804a35db2fedf88fec8eda 1517 main/binary-amd64/Packages
+ a386a177a081bb145410a1fc3ba48c709c6222b7627018ed6d22b23fb10503e8 899 main/binary-amd64/Packages.gz
  57d80c0960f88db861e5c92edbfcadcb75935c3b0dcfa03b815364830ad95c2a 141 main/binary-amd64/Release
- b6c17e2f285746266d1a3c9b770b0bf4d05b8c83f47b5d02f9af2a835bac681c 1517 main/binary-arm64/Packages
- a812a5224c9b365305c7ce871cbd4907f5d3c4b9e55ec3a5b5da3a0cfa818c46 900 main/binary-arm64/Packages.gz
+ c04a4a0f216f8f089e01313f4ba6203a07ff29b3712cfbd7bf53f1b02190ae1a 1517 main/binary-arm64/Packages
+ fa179de46713e2d75138d890a5bd439ea73e906104ea2c1f329bb26611ea9fca 901 main/binary-arm64/Packages.gz
  77893804462ad43e40f09d55233a09b9c2c34ffda73f003a14da0ce0cd92654c 141 main/binary-arm64/Release
