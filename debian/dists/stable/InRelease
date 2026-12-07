@@ -5,8 +5,8 @@ Origin: Bobine
 Label: Bobine
 Suite: stable
 Codename: stable
-Date: Mon, 30 Nov 2026 15:35:37 UTC
-Valid-Until: Tue, 30 Nov 2027 15:35:37 UTC
+Date: Mon, 07 Dec 2026 15:31:25 UTC
+Valid-Until: Tue, 07 Dec 2027 15:31:25 UTC
 Architectures: amd64 arm64
 Components: main
 Description: Depot officiel Bobine - Canal Stable
@@ -33,17 +33,17 @@ SHA256:
  bb3e672fd2679a5a4269d88688b17af0afa162ecdeef0b7864f22b0dde009a6f 131 main/binary-arm64/Release
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEElBtvUmpyWfRpTPS8G10YqXb6rRUFAmsNl8kACgkQG10YqXb6
-rRVhew//epSn+DE9wWLV4GkmaxSCdm9dc8h6sHCtMheMmWP4mTODUWCELMSGtR5x
-YZrxsMdh7u4hEiQGciqyyaSwel4WLzC0epKYtWAxWuzyerBae3pJCOKiyeucRDb2
-Nz7MpzMkxSohvQuEDn2d/wMLoV2oCGZNxqgPEw1zEj7wbqgH/wriY7ZCMN5ZVlMr
-Mx6ItEF7YyhFgzrr/3BPsKUXe8lBzkcu5QPFlkr+c3cnwb4D9zbJTgdDBiOvk9pB
-ZEa2/RGEwa7pB0C9sT/gSJcAlwSfCxdps08buVQZnS4s+qozTTSt5Z8asW0YwpnY
-6aMXDzavHc5q+suGWra8S59veXRRX17G0xX0g96vTrJ1y/CS2GaLza1p7Aba5zaN
-kwvnl1zps5DWCUEXrHfM2SjyBMetNxzgmiffAb2Y82vRwTS61d0EE2dOopgKj0AX
-bV0ftZ1QVNTAXxtGthHUe5wO+Qh6wEmjKtOi9jxtQNeChjP7FspU4IdU7a3LytsW
-Hx1KmyrABC6MLz8f4GhYj0GkJzWoKBIV0uDkopcLQVpirD8YlqlUIs1DcDtYn3bZ
-kI1NcSEbWCtrqLbbhiFq05x2nMVF/MM0Y9v2DspSV0F3ID0tfxa7SZREupfwVUWp
-jBl26YHnnjOuQf4rkD7JxhR+u0s7V/VhfZyj4r9qpLwM1XvbzNI=
-=N/qO
+iQIzBAEBCgAdFiEElBtvUmpyWfRpTPS8G10YqXb6rRUFAmsW0U0ACgkQG10YqXb6
+rRWmeg/+MJzkSdMFQT0ehx5QWmqVzDxFIYfCwQsMClXh89Ize0ZsTi+JyJ19JRCM
+VtDCxvvpG4TtZTbJzT1f4xp6Jg0xbjmHpzm+/IJBT3o3y4jVl0w3fRpTj62ArAH4
+sqU1xU9AuUL2egc2i3Yin7qSR6wrLPLbabg41F22vZjhDaQdwcp0rbxiskQzydKF
+gapWg/qWziNNe/n6Fsm//6L5UafzMamzpyhiBFn9ITbmhlR5NOycy9PMphxKabO2
+ekZHapC5MbpE/fUwSt85nW9skl51PFCW/Ugd+XmIzYFEfUpRDzQiTHu0mUafXko0
+FEmUKBQ9/zVO68viK1+lxygMEsD8FPE5dgEw0B04E6MK2l9c6fK1FBb1owG++A8v
+51wFOXfp9kuOD6EwS1w3niyhay6myD5OsuXGH+E5IYWE00JFuHm7tf4lZges5OMk
+6QiHUeiSuLmbYAgIcBqgpxtcfetuvNjuS/YOnXMWGM9kFDG849YZ1R59F2O3icth
+4wdkWkRRMyQTwi+Ykv2B6VNw/dJOxJ1rZC68aMiL+I7bMU0GUfx2Dt4ggRzxMWU1
+XkX3/Ub+qYHLRV9l8bpXT1I+F2OCrFwxdaqKmHBbRNMeoO+Io2y/bELWE37xegZD
+V6Z1AY0maKtUc42qFQL+Da+LSA6zVkKyrgFsKTgaYuUjD1IDPJE=
+=+amF
 -----END PGP SIGNATURE-----

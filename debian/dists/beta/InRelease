@@ -5,8 +5,8 @@ Origin: Bobine
 Label: Bobine
 Suite: beta
 Codename: beta
-Date: Mon, 30 Nov 2026 15:35:37 UTC
-Valid-Until: Tue, 30 Nov 2027 15:35:37 UTC
+Date: Mon, 07 Dec 2026 15:31:25 UTC
+Valid-Until: Tue, 07 Dec 2027 15:31:25 UTC
 Architectures: amd64 arm64
 Components: main
 Description: Depot officiel Bobine - Canal Beta (Curated)
@@ -33,17 +33,17 @@ SHA256:
  4a8e6c481a0ff602746afe2e0c0b0b3ecacb56be5aa842b98991ad8640bb85a9 137 main/binary-arm64/Release
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEElBtvUmpyWfRpTPS8G10YqXb6rRUFAmsNl8kACgkQG10YqXb6
-rRXzVA/+L1YcR085c1lb/FoCc1zp1LcdpT4u36c48fwwb8WrgAwVZRCYjv2GloDt
-leVHjuDiXMG2NXmi1GvhSGSTi5/j//ntibUZUUbcy/Goh3PTPnAO2svRFNr3X9xk
-BK7Uuwlef48NyWumhXJsjsEfk0PmNH751jOCS+pnBDqLGRCxyk1jwq0ixlS7u13L
-gzy+neeGutbFE6ibVyUHpDBAEh8q0hw4KMZClj34RHqaaCulALe3LihB1wjuOQ4d
-x1923EeHHHzbMQJymfbIdCJCsvHQNrFxiKFqcKj8/wtzUe85zUQ0zSdOREMHOf2T
-wDuIeQrJwPsIfoS+blLjvMSHqdahF0UP8Nte7uv8KwtVQwULn3kuWkQzByD5ZgiA
-DW8vg2AftmYBduhnr8X7EDzC4ORUyMfo55Fd+DkUBenFGp6tauqnSGM0mWYjlCX0
-yADsY+miCYSp9RFA1Vkk410X4O+RNZCWmwzynEcrTc6toylrm+DT8c33H7lfverZ
-Uqxb2RmS3aUbe/DHOPAqR7WBj6PBnaocUl/jb/2Sp2qpUhsbBvYmnoQDUozqeLFG
-J2xcDhxnhrHKVfZDpn1zc39876s3pQ6C3Nwo1tfOEvq/woXiYblbuUjaIBLGJ6kt
-N3FkoVHkMcbwDBw1uKUb37U6hwj56G2rLCX6eUkAr6HyR0DrstQ=
-=oXjl
+iQIzBAEBCgAdFiEElBtvUmpyWfRpTPS8G10YqXb6rRUFAmsW0U0ACgkQG10YqXb6
+rRXOixAAhZF0ZpA1kn+OthxvP6MBSPGYsuhPT+LQfTfsuS6w6JJEJTdPX9aLLbrm
+R9bdI4J0vz9IS2BKWpGlvilnwVZw50qEvDVvbbn7CbEHD11b4V4VhDejnxlOkZBs
+sELzp9k1s/x4k7dUQBNv6wZHcKgBeuF38uH0tAlWhyOvkoLEN6yckenTCLzcGmHA
+ATDlEerUjsQOfydSdtrmytaHJhn6dsyIb4u+J/mf35CuY9U/gfwWlkMIkR3cU46d
+ehInTJRhWM6vsv86kQNNNKlNsDgzguCRF1fjxjGh7WbQG1oBFjRhW6pUfKM8YC9X
+ZYQ9Mg3c1mr6qGARw4hfeeKOS4TOVHrtQJbk6TNfuLyMMMgg9ExJbSfvppP4i+mo
+mAI1RlqO6uML31lHglaknrKXE29bcuWZooD5MUOvIz+jIJfYXz1um39LcEQQieKm
+zgsX9zPyhLTW8EnxuN/UIoE0tQ0JJOUhreZUumm9hytl6wholQvWh/nqNjFjHR5d
+dfqg8XYeeq/wLzeybNj0DTKJ/1VrWxb5u3nOqpjLPv7lKLyXIxPFyDXnLxFR3Hat
+rR7f9b+5EoNw/kk6B5n+734h7aqdi9YkWSqLzpzo93e0ZBs1cicV6X0xtxsOelnS
+DYpHyCysfk2FTMFMmkkus6/+HxA2adK09pK9IQ0OCTHTpA/A01U=
+=lZjc
 -----END PGP SIGNATURE-----
