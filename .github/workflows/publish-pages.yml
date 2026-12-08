@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: FantasmaGlad/Bobine
-          ref: 6683c0cc3cc03724f31dd57d5b29fa5515895f7e
+          ref: 5b21d9ea93e403ea47ba452d605a9de0e94ed7da
           path: verification
           sparse-checkout: scripts/ci
       - name: Vérifier les trois familles, canaux et architectures
