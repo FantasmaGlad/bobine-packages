@@ -29,6 +29,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Verify OpenPGP Public Key
         run: |
@@ -52,26 +54,26 @@ jobs:
         run: |
           gpg --import bobine.gpg
           if [ -d debian/dists ]; then
-            for rel in $(find debian/dists -name "InRelease"); do
+            while IFS= read -r -d '' rel; do
               echo "Verifying APT $rel..."
               gpg --verify "$rel"
-            done
+            done < <(find debian/dists -name "InRelease" -print0)
           fi
           if [ -d fedora ]; then
-            for asc in $(find fedora -name "repomd.xml.asc"); do
+            while IFS= read -r -d '' asc; do
               xml="${asc%.asc}"
               echo "Verifying DNF $asc against $xml..."
               gpg --verify "$asc" "$xml"
-            done
+            done < <(find fedora -name "repomd.xml.asc" -print0)
           fi
           if [ -d arch ]; then
-            for sig in $(find arch -name "*.sig"); do
+            while IFS= read -r -d '' sig; do
               target="${sig%.sig}"
               if [ -f "$target" ]; then
                 echo "Verifying Pacman $sig against $target..."
                 gpg --verify "$sig" "$target"
               fi
-            done
+            done < <(find arch -name "*.sig" -print0)
           fi
 
   publish-portal:
@@ -89,11 +91,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: source
+          persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: gh-pages
           path: published
           fetch-depth: 1
+          persist-credentials: false
       - name: Copy portal assets and repository indexes
         run: |
           set -euo pipefail
@@ -108,6 +112,11 @@ jobs:
             assets/bobine-controls.css assets/bobine-themes.json assets/bobine-tokens.css
       - name: Publish without replacing package binaries
         working-directory: published
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: credential.https://github.com.helper
+          GIT_CONFIG_VALUE_0: '!f() { echo username=x-access-token; echo "password=${GH_TOKEN}"; }; f'
         run: |
           set -euo pipefail
           git config user.name fanta
@@ -115,7 +124,7 @@ jobs:
           git add -- '*.html' assets .well-known favicon.ico robots.txt sitemap.xml llms.txt CNAME .nojekyll
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "fix(portal): publish the validated pages and assets"
-          for attempt in 1 2 3; do
+          for _ in 1 2 3; do
             git pull --rebase origin gh-pages
             if git push origin HEAD:gh-pages; then exit 0; fi
           done
@@ -129,7 +138,7 @@ jobs:
       (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/gh-pages') &&
       needs.verify.result == 'success' &&
       contains(fromJSON('["success", "skipped"]'), needs.publish-portal.result)
-    uses: ./.github/workflows/publish-pages.yml
+    uses: ./.github/workflows/publish-pages.yml # zizmor: ignore[self-repository] actionlint 1.7.12 rejects uses: $/ (rhysd/actionlint#711)
     permissions:
       contents: read
       pages: write
@@ -138,3 +147,45 @@ jobs:
       actions: write
     secrets:
       CLOUDFLARE_CACHE_PURGE_TOKEN: ${{ secrets.CLOUDFLARE_CACHE_PURGE_TOKEN }}
+
+  workflow-checks:
+    name: Workflow checks (actionlint, zizmor)
+    if: github.ref != 'refs/heads/gh-pages'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install actionlint and zizmor
+        run: pip install --quiet --require-hashes -r .github/pip/workflow-checks.txt
+      - name: actionlint
+        run: actionlint
+      - name: zizmor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: zizmor --format plain .
+
+  codeql:
+    name: CodeQL (${{ matrix.language }})
+    if: github.ref != 'refs/heads/gh-pages'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [actions, javascript-typescript, python]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: /language:${{ matrix.language }}
