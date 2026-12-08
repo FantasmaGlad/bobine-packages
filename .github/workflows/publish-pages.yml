@@ -1,0 +1,92 @@
+name: Publish verified package site
+
+on:
+  workflow_call:
+    secrets:
+      CLOUDFLARE_CACHE_PURGE_TOKEN:
+        required: true
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: gh-pages
+          path: published
+          fetch-depth: 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: FantasmaGlad/Bobine
+          ref: 5b21d9ea93e403ea47ba452d605a9de0e94ed7da
+          path: verification
+          sparse-checkout: scripts/ci
+      - name: Vérifier les trois familles, canaux et architectures
+        run: |
+          python3 verification/scripts/ci/verify-package-repository.py published
+          python3 verification/scripts/ci/verify-package-repository-refusals.py published
+      - name: Préparer un artefact sans historique Git
+        run: |
+          mkdir site
+          tar -C published --exclude=.git --exclude=.github -cf - . | tar -C site -xf -
+          size=$(du -sb site | cut -f1)
+          echo "Taille du site : $size octets"
+          test "$size" -lt 950000000
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: pages-package-site
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+      deployments: write
+      actions: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: deployment
+      - name: Keep only the active deployment and drop the site artifact
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=100" --paginate -q '.[].id' \
+            | tail -n +2 | while read -r id; do
+              gh api -X POST "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" -f state=inactive > /dev/null
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/deployments/$id" > /dev/null
+            done
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" -q '.artifacts[].id' \
+            | while read -r id; do
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"
+            done
+      - name: Purger les métadonnées mises en cache
+        env:
+          CLOUDFLARE_CACHE_PURGE_TOKEN: ${{ secrets.CLOUDFLARE_CACHE_PURGE_TOKEN }}
+          CLOUDFLARE_ZONE_ID: ${{ vars.CLOUDFLARE_ZONE_ID }}
+        run: |
+          python3 - <<'PYCODE'
+          import json, os, urllib.request
+          paths = ["/latest.json", "/mirror-packages.json", "/", "/fr/"]
+          for channel in ("stable", "beta", "canary"):
+              paths += [f"/debian/dists/{channel}/{name}" for name in ("InRelease", "Release", "Release.gpg")]
+          request = urllib.request.Request(
+              "https://api.cloudflare.com/client/v4/zones/" + os.environ["CLOUDFLARE_ZONE_ID"] + "/purge_cache",
+              headers={"Authorization": "Bearer " + os.environ["CLOUDFLARE_CACHE_PURGE_TOKEN"], "Content-Type": "application/json"},
+              method="POST", data=json.dumps({"files": ["https://packages.bobine.fit" + p for p in paths]}).encode())
+          with urllib.request.urlopen(request, timeout=30) as response:
+              assert json.load(response)["success"]
+          PYCODE

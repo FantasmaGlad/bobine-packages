@@ -3,6 +3,10 @@ name: Verify Package Repository Integrity
 on:
   push:
     branches: [main, gh-pages]
+    paths-ignore:
+      - "**/*.md"
+      - "docs/**"
+      - "LICENSE"
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -89,7 +93,7 @@ jobs:
         with:
           ref: gh-pages
           path: published
-          fetch-depth: 0
+          fetch-depth: 1
       - name: Copy portal assets and repository indexes
         run: |
           set -euo pipefail
@@ -110,9 +114,27 @@ jobs:
           git config user.email 193235053+FantasmaGlad@users.noreply.github.com
           git add -- '*.html' assets .well-known favicon.ico robots.txt sitemap.xml llms.txt CNAME .nojekyll
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "fix(portail): synchroniser les liens et ressources validés"
+          git commit -m "fix(portal): publish the validated pages and assets"
           for attempt in 1 2 3; do
             git pull --rebase origin gh-pages
             if git push origin HEAD:gh-pages; then exit 0; fi
           done
           exit 1
+
+  publish-pages:
+    name: Publish the package site
+    needs: [verify, publish-portal]
+    if: >-
+      always() && !cancelled() && github.event_name != 'pull_request' &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/gh-pages') &&
+      needs.verify.result == 'success' &&
+      contains(fromJSON('["success", "skipped"]'), needs.publish-portal.result)
+    uses: ./.github/workflows/publish-pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      deployments: write
+      actions: write
+    secrets:
+      CLOUDFLARE_CACHE_PURGE_TOKEN: ${{ secrets.CLOUDFLARE_CACHE_PURGE_TOKEN }}
