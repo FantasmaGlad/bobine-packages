@@ -8,13 +8,13 @@
   ],
   "counted_until": "2026-12-07",
   "total": 431,
-  "raw": 1500,
+  "raw": 1505,
   "github": {
     "total": 425,
     "installer": 172,
     "package": 156,
     "android": 97,
-    "all_files": 1494
+    "all_files": 1499
   },
   "repositories": 6,
   "channels": {
