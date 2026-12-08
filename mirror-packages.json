@@ -1,23 +1,23 @@
 {
-  "verified_at": 1796728563,
+  "verified_at": 1796728783,
   "versions": {
     "apt/stable/amd64": [
-      "6.0.0"
+      "7.0.0"
     ],
     "apt/stable/arm64": [
-      "6.0.0"
+      "7.0.0"
     ],
     "dnf/stable/x86_64": [
-      "6.0.0-1"
+      "7.0.0-1"
     ],
     "pacman/stable/x86_64": [
-      "6.0.0-1"
+      "7.0.0-1"
     ],
     "dnf/stable/aarch64": [
-      "6.0.0-1"
+      "7.0.0-1"
     ],
     "pacman/stable/aarch64": [
-      "6.0.0-1"
+      "7.0.0-1"
     ],
     "apt/beta/amd64": [
       "6.0.1~1.beta.1210"
