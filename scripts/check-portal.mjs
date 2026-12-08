@@ -24,5 +24,14 @@ for (const page of ["index.html", "fr/index.html"]) {
   }
 }
 
+for (const file of ["llms.txt", "fr/llms.txt"]) {
+  const text = readFileSync(join(site, file), "utf8");
+  for (const [url] of text.matchAll(/https?:\/\/[^\s)`>]*[.,;:](?=\s|$)/g)) errors.push(`${file} : ponctuation collée au lien ${url}`);
+  for (const [, ref] of text.matchAll(/\]\(https:\/\/packages\.bobine\.fit(\/[^\s)]*)\)/g)) {
+    const target = join(site, ref, ref.endsWith("/") ? "index.html" : "");
+    if (!existsSync(target)) errors.push(`${file} : lien local cassé ${ref}`);
+  }
+}
+
 if (errors.length) { console.error(errors.map((e) => `::error::${e}`).join("\n")); process.exit(1); }
 console.log("check-portal : pages à jour, sans script ni style intégré, liens locaux valides.");
