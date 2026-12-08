@@ -35,14 +35,17 @@ const L = {
     security: "Security",
     apt: "Debian, Ubuntu (APT)",
     dnf: "Fedora, RHEL (DNF)",
-    dnf5: "DNF 5 (Fedora 41 and later, RHEL 10):",
-    dnf4: "DNF 4 (Fedora 39 and 40):",
+    dnf5: "DNF 5 (Fedora 41 and later):",
+    dnf4: "DNF 4 (Fedora 39 and 40, RHEL 10):",
     pacman: "Arch Linux (Pacman)",
     pacmanConf: "Add to /etc/pacman.conf, then run sudo pacman -Syu bobine:",
     channels: "Channels",
     channelsText: "Replace stable with beta or canary to follow another channel. Architectures: x86_64 and aarch64.",
     indexes: "Repository indexes",
     docs: ["https://bobine.fit/en/commands", "Commands"],
+    hosts: "packages.bobine.fit is the only repository host: apt.bobine.fit, rpm.bobine.fit and arch.bobine.fit redirect here.",
+    sites: "Related sites",
+    colon: ": ",
   },
   fr: {
     path: "/fr/",
@@ -56,14 +59,17 @@ const L = {
     security: "Sécurité",
     apt: "Debian, Ubuntu (APT)",
     dnf: "Fedora, RHEL (DNF)",
-    dnf5: "DNF 5 (Fedora 41 et suivantes, RHEL 10) :",
-    dnf4: "DNF 4 (Fedora 39 et 40) :",
+    dnf5: "DNF 5 (Fedora 41 et suivantes) :",
+    dnf4: "DNF 4 (Fedora 39 et 40, RHEL 10) :",
     pacman: "Arch Linux (Pacman)",
     pacmanConf: "Ajoutez à /etc/pacman.conf, puis lancez sudo pacman -Syu bobine :",
     channels: "Canaux",
     channelsText: "Remplacez stable par beta ou canary pour suivre un autre canal. Architectures : x86_64 et aarch64.",
     indexes: "Index des dépôts",
     docs: ["https://bobine.fit/fr/commandes", "Commandes"],
+    hosts: "packages.bobine.fit est le seul hôte des dépôts : apt.bobine.fit, rpm.bobine.fit et arch.bobine.fit redirigent ici.",
+    sites: "Sites liés",
+    colon: " : ",
   },
 };
 
@@ -156,7 +162,51 @@ function notFound() {
 `;
 }
 
-const outputs = { "index.html": page("en"), "fr/index.html": page("fr"), "404.html": notFound() };
+const FAMILIES = ["debian", "fedora", "arch"];
+const SITES = ["https://bobine.fit", "https://docs.bobine.fit", "https://security.bobine.fit"];
+const fence = (lang, code) => [`\`\`\`${lang}`, code, "\`\`\`", ""];
+
+function llms(lang) {
+  const t = L[lang];
+  return [
+    `# ${t.title}`, "", `> ${t.lead}`, "",
+    `${t.otherLabel}${t.colon}${SITE}${t.other}llms.txt`, "",
+    `- ${t.key} [bobine.gpg](${SITE}/bobine.gpg)`,
+    `- ${t.fingerprint} \`${FP}\``,
+    `- ${t.hosts}`, "",
+    `## ${t.apt}`, "", ...fence("sh", APT),
+    `## ${t.dnf}`, "", t.dnf5, "", ...fence("sh", DNF5), t.dnf4, "", ...fence("sh", DNF4),
+    `## ${t.pacman}`, "", ...fence("sh", PACMAN_KEY), t.pacmanConf, "", ...fence("ini", PACMAN_CONF),
+    `## ${t.channels}`, "", t.channelsText, "",
+    `## ${t.indexes}`, "", ...FAMILIES.map((family) => `- [${family}/](${SITE}/${family}/)`), "",
+    `## ${t.sites}`, "",
+    ...SITES.map((url) => `- [${url.slice(8)}](${url}), [llms.txt](${url}/llms.txt)`),
+    `- [${t.docs[1]}](${t.docs[0]})`,
+    "- [GitHub](https://github.com/FantasmaGlad/Bobine)",
+  ].join("\n") + "\n";
+}
+
+function sitemap() {
+  const alternates = [["en", "/"], ["fr", "/fr/"], ["x-default", "/"]]
+    .map(([lang, path]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${SITE}${path}"/>`);
+  const urls = ["/", "/fr/"].map((path) => ["  <url>", `    <loc>${SITE}${path}</loc>`, ...alternates, "  </url>"].join("\n"));
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.join("\n")}
+</urlset>
+`;
+}
+
+const outputs = {
+  "index.html": page("en"),
+  "fr/index.html": page("fr"),
+  "404.html": notFound(),
+  "llms.txt": llms("en"),
+  "fr/llms.txt": llms("fr"),
+  "robots.txt": `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`,
+  "sitemap.xml": sitemap(),
+};
 const check = process.argv.includes("--check");
 let stale = 0;
 for (const [file, content] of Object.entries(outputs)) {

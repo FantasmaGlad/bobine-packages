@@ -1,0 +1,67 @@
+# Paquets Linux Bobine
+
+> Dépôts de paquets signés pour Bobine, logiciel libre (AGPL-3.0) de diffusion vidéo et audio pour les salles de sport.
+
+English : https://packages.bobine.fit/llms.txt
+
+- Clé de signature : [bobine.gpg](https://packages.bobine.fit/bobine.gpg)
+- Empreinte : `B77D 96D7 2F84 F36A CAA3 F872 9CBF 497D 829E E15A`
+- packages.bobine.fit est le seul hôte des dépôts : apt.bobine.fit, rpm.bobine.fit et arch.bobine.fit redirigent ici.
+
+## Debian, Ubuntu (APT)
+
+```sh
+sudo install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://packages.bobine.fit/bobine.gpg | sudo gpg --dearmor --yes -o /etc/apt/keyrings/bobine.gpg
+echo "deb [signed-by=/etc/apt/keyrings/bobine.gpg] https://packages.bobine.fit/debian stable main" | sudo tee /etc/apt/sources.list.d/bobine.list
+sudo apt update && sudo apt install bobine
+```
+
+## Fedora, RHEL (DNF)
+
+DNF 5 (Fedora 41 et suivantes) :
+
+```sh
+sudo dnf config-manager addrepo --from-repofile=https://packages.bobine.fit/fedora/bobine-stable.repo
+sudo dnf install bobine
+```
+
+DNF 4 (Fedora 39 et 40, RHEL 10) :
+
+```sh
+sudo dnf config-manager --add-repo https://packages.bobine.fit/fedora/bobine-stable.repo
+sudo dnf install bobine
+```
+
+## Arch Linux (Pacman)
+
+```sh
+curl -fsSL https://packages.bobine.fit/bobine.gpg | sudo pacman-key --add -
+sudo pacman-key --lsign-key B77D96D72F84F36ACAA3F8729CBF497D829EE15A
+```
+
+Ajoutez à /etc/pacman.conf, puis lancez sudo pacman -Syu bobine :
+
+```ini
+[bobine]
+SigLevel = Required DatabaseOptional
+Server = https://packages.bobine.fit/arch/stable/$arch
+```
+
+## Canaux
+
+Remplacez stable par beta ou canary pour suivre un autre canal. Architectures : x86_64 et aarch64.
+
+## Index des dépôts
+
+- [debian/](https://packages.bobine.fit/debian/)
+- [fedora/](https://packages.bobine.fit/fedora/)
+- [arch/](https://packages.bobine.fit/arch/)
+
+## Sites liés
+
+- [bobine.fit](https://bobine.fit), [llms.txt](https://bobine.fit/llms.txt)
+- [docs.bobine.fit](https://docs.bobine.fit), [llms.txt](https://docs.bobine.fit/llms.txt)
+- [security.bobine.fit](https://security.bobine.fit), [llms.txt](https://security.bobine.fit/llms.txt)
+- [Commandes](https://bobine.fit/fr/commandes)
+- [GitHub](https://github.com/FantasmaGlad/Bobine)
