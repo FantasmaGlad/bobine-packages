@@ -120,3 +120,21 @@ jobs:
             if git push origin HEAD:gh-pages; then exit 0; fi
           done
           exit 1
+
+  publish-pages:
+    name: Publish the package site
+    needs: [verify, publish-portal]
+    if: >-
+      always() && !cancelled() && github.event_name != 'pull_request' &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/gh-pages') &&
+      needs.verify.result == 'success' &&
+      contains(fromJSON('["success", "skipped"]'), needs.publish-portal.result)
+    uses: ./.github/workflows/publish-pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      deployments: write
+      actions: write
+    secrets:
+      CLOUDFLARE_CACHE_PURGE_TOKEN: ${{ secrets.CLOUDFLARE_CACHE_PURGE_TOKEN }}

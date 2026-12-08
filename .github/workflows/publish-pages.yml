@@ -1,22 +1,17 @@
 name: Publish verified package site
 
 on:
-  workflow_run:
-    workflows: [Verify Package Repository Integrity]
-    branches: [main, gh-pages]
-    types: [completed]
+  workflow_call:
+    secrets:
+      CLOUDFLARE_CACHE_PURGE_TOKEN:
+        required: true
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: pages-package-site
-  cancel-in-progress: false
-
 jobs:
   build:
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -50,6 +45,9 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    concurrency:
+      group: pages-package-site
+      cancel-in-progress: false
     permissions:
       pages: write
       id-token: write
