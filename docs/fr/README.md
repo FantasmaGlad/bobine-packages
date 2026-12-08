@@ -42,7 +42,7 @@ echo "deb [signed-by=/etc/apt/keyrings/bobine.gpg] $url/debian stable main" \
 sudo apt update && sudo apt install bobine
 ```
 
-## <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Icons/distros/fedora.svg" width="20" height="20" valign="middle" alt="Fedora"> Fedora 41+, RHEL 10 (DNF 5)
+## <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Icons/distros/fedora.svg" width="20" height="20" valign="middle" alt="Fedora"> Fedora 41+ (DNF 5)
 
 ```bash
 repo=https://packages.bobine.fit/fedora/bobine-stable.repo
@@ -50,7 +50,7 @@ sudo dnf config-manager addrepo --from-repofile="$repo"
 sudo dnf install bobine
 ```
 
-Fedora 39 et 40 (DNF 4) : `sudo dnf config-manager --add-repo "$repo"`.
+Fedora 39 et 40, RHEL 10 (DNF 4) : `sudo dnf config-manager --add-repo "$repo"`.
 
 ## <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Icons/distros/arch.svg" width="20" height="20" valign="middle" alt="Arch Linux"> Arch Linux (pacman)
 
