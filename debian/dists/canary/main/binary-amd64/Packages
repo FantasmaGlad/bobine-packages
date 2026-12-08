@@ -1,5 +1,5 @@
 Package: bobine
-Version: 7.0.0~0.canary.1818
+Version: 7.0.1~0.canary.1824
 Architecture: amd64
 Maintainer: FantasmaGlad <contact@bobine.fit>
 Depends: libc6 (>= 2.38), ffmpeg, polkitd, dbus-user-session
@@ -9,11 +9,11 @@ Bugs: https://github.com/FantasmaGlad/Bobine/issues
 Vcs-Browser: https://github.com/FantasmaGlad/Bobine
 Priority: optional
 Section: video
-Filename: pool/main/b/bobine/bobine_7.0.0~0.canary.1818_amd64.deb
-Size: 41632216
-SHA256: 4373f85fa3bc3048f4bc43a4b98cf3a583a73b0b8c8db246e2b70a5335d9521b
-SHA1: 080abb0417322f92bb8efc97f75b66f61c9f8328
-MD5sum: d71ef19a75db8e7f8f200316646a7ea3
+Filename: pool/main/b/bobine/bobine_7.0.1~0.canary.1824_amd64.deb
+Size: 41631650
+SHA256: cf2c9cd1411e88bc18f446142563fbed62732c12f2823acabb8eefec41944373
+SHA1: 1def236a2b5f8403afa1d14ee20518496a154942
+MD5sum: 9af07c2d38f4989be18897b30dcde63a
 Description: Video and audio playout for gyms and fitness studios
  Bobine plays planned classes on the studio screen, offers a self-service
  cinema kiosk and background radio, and is driven from a phone or a browser
