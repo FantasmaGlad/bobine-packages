@@ -4,5 +4,15 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "ci(deps)"
+  - package-ecosystem: pip
+    directory: /.github/pip
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: "ci(deps)"
