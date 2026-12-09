@@ -28,16 +28,16 @@ jobs:
           path: verification
           sparse-checkout: scripts/ci
           persist-credentials: false
-      - name: Vérifier les trois familles, canaux et architectures
+      - name: Check the three families, channels and architectures
         run: |
           python3 verification/scripts/ci/verify-package-repository.py published
           python3 verification/scripts/ci/verify-package-repository-refusals.py published
-      - name: Préparer un artefact sans historique Git
+      - name: Prepare an artifact without Git history
         run: |
           mkdir site
           tar -C published --exclude=.git --exclude=.github -cf - . | tar -C site -xf -
           size=$(du -sb site | cut -f1)
-          echo "Taille du site : $size octets"
+          echo "Site size: $size bytes"
           test "$size" -lt 950000000
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
@@ -75,7 +75,7 @@ jobs:
             | while read -r id; do
               gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"
             done
-      - name: Purger les métadonnées mises en cache
+      - name: Purge the cached metadata
         env:
           CLOUDFLARE_CACHE_PURGE_TOKEN: ${{ secrets.CLOUDFLARE_CACHE_PURGE_TOKEN }}
           CLOUDFLARE_ZONE_ID: ${{ vars.CLOUDFLARE_ZONE_ID }}

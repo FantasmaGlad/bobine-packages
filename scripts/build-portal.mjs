@@ -214,11 +214,11 @@ for (const [file, content] of Object.entries(outputs)) {
   if (check) {
     let current = "";
     try { current = readFileSync(target, "utf8"); } catch { }
-    if (current !== content) { console.error(`${file} périmé : node scripts/build-portal.mjs`); stale++; }
+    if (current !== content) { console.error(`${file} is stale: node scripts/build-portal.mjs`); stale++; }
   } else {
     mkdirSync(dirname(target), { recursive: true });
     writeFileSync(target, content);
   }
 }
 if (stale) process.exit(1);
-console.log(check ? "Pages du portail à jour." : "Pages du portail générées.");
+console.log(check ? "Portal pages up to date." : "Portal pages generated.");
