@@ -49,6 +49,7 @@ jobs:
           grep -q "packages.bobine.fit" CNAME
           for family in debian fedora arch; do test -s "$family/index.html"; done
           if [ -f "$GITHUB_WORKSPACE/scripts/check-portal.mjs" ]; then node "$GITHUB_WORKSPACE/scripts/check-portal.mjs"; fi
+          if [ -f "$GITHUB_WORKSPACE/package.json" ]; then npm --prefix "$GITHUB_WORKSPACE" test; fi
 
       - name: Verify Published Repository Signatures (if present on branch)
         run: |

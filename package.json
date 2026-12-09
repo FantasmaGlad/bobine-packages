@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build-portal.mjs",
-    "check": "node scripts/check-portal.mjs"
+    "check": "node scripts/check-portal.mjs",
+    "test": "node --test scripts/*.test.mjs"
   }
 }

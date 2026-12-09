@@ -3,10 +3,10 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { FINGERPRINT_GROUPED as FP, fingerprintErrors } from "./signing-key.mjs";
 
 const root = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const site = join(root, "site");
-const FP = "B77D 96D7 2F84 F36A CAA3 F872 9CBF 497D 829E E15A";
 const errors = [];
 
 const gen = spawnSync(process.execPath, [join(root, "scripts/build-portal.mjs"), "--check"], { encoding: "utf8" });
@@ -31,6 +31,16 @@ for (const file of ["llms.txt", "fr/llms.txt"]) {
     const target = join(site, ref, ref.endsWith("/") ? "index.html" : "");
     if (!existsSync(target)) errors.push(`${file}: broken local link ${ref}`);
   }
+}
+
+const KEY_COPIES = [
+  ["README.md", true],
+  ["docs/fr/README.md", true],
+  [".github/workflows/verify-repo.yml", true],
+  ["docs/SECURITY.md", false],
+];
+for (const [file, exclusive] of KEY_COPIES) {
+  for (const error of fingerprintErrors(readFileSync(join(root, file), "utf8"), { exclusive })) errors.push(`${file}: ${error}`);
 }
 
 if (errors.length) { console.error(errors.map((e) => `::error::${e}`).join("\n")); process.exit(1); }
