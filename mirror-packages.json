@@ -1,5 +1,5 @@
 {
-  "verified_at": 1796852686,
+  "verified_at": 1796854119,
   "versions": {
     "apt/stable/amd64": [
       "7.0.0"
@@ -20,22 +20,22 @@
       "7.0.0-1"
     ],
     "apt/beta/amd64": [
-      "7.0.1~1.beta.1914"
+      "7.0.1~1.beta.1932"
     ],
     "apt/beta/arm64": [
-      "7.0.1~1.beta.1914"
+      "7.0.1~1.beta.1932"
     ],
     "dnf/beta/x86_64": [
-      "7.0.1-0.2.beta.1914"
+      "7.0.1-0.2.beta.1932"
     ],
     "pacman/beta/x86_64": [
-      "7.0.1beta.1914-1"
+      "7.0.1beta.1932-1"
     ],
     "dnf/beta/aarch64": [
-      "7.0.1-0.2.beta.1914"
+      "7.0.1-0.2.beta.1932"
     ],
     "pacman/beta/aarch64": [
-      "7.0.1beta.1914-1"
+      "7.0.1beta.1932-1"
     ],
     "apt/canary/amd64": [
       "7.0.1~0.canary.1931"
