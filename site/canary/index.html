@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bobine Linux packages, canary channel</title>
+<meta name="description" content="Signed APT, DNF and Pacman repositories for Bobine, on x86_64 and aarch64, with stable, beta and canary channels.">
+<link rel="canonical" href="https://packages.bobine.fit/canary/">
+<link rel="alternate" hreflang="en" href="https://packages.bobine.fit/canary/">
+<link rel="alternate" hreflang="fr" href="https://packages.bobine.fit/fr/canary/">
+<link rel="alternate" hreflang="x-default" href="https://packages.bobine.fit/canary/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/copy.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+<h1>Bobine Linux packages, canary channel</h1>
+<p class="lead">Signed package repositories for Bobine, free software (AGPL-3.0) for video and audio playout in gyms.</p>
+<p class="key">Signing key: <a href="/bobine.gpg">bobine.gpg</a> · Fingerprint: <code>B77D 96D7 2F84 F36A CAA3 F872 9CBF 497D 829E E15A</code></p>
+</header>
+<div>
+<section>
+<h2>Debian, Ubuntu (APT)</h2>
+<pre><code>sudo install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://packages.bobine.fit/bobine.gpg | sudo gpg --dearmor --yes -o /etc/apt/keyrings/bobine.gpg
+echo &quot;deb [signed-by=/etc/apt/keyrings/bobine.gpg] https://packages.bobine.fit/debian canary main&quot; | sudo tee /etc/apt/sources.list.d/bobine.list
+sudo apt update &amp;&amp; sudo apt install bobine</code></pre>
+</section>
+<section>
+<h2>Fedora, RHEL (DNF)</h2>
+<p>DNF 5 (Fedora 41 and later):</p>
+<pre><code>sudo dnf config-manager addrepo --from-repofile=https://packages.bobine.fit/fedora/bobine-canary.repo
+sudo dnf install bobine</code></pre>
+<p>DNF 4 (Fedora 39 and 40, RHEL 10):</p>
+<pre><code>sudo dnf config-manager --add-repo https://packages.bobine.fit/fedora/bobine-canary.repo
+sudo dnf install bobine</code></pre>
+</section>
+<section>
+<h2>Arch Linux (Pacman)</h2>
+<pre><code>curl -fsSL https://packages.bobine.fit/bobine.gpg | sudo pacman-key --add -
+sudo pacman-key --lsign-key B77D96D72F84F36ACAA3F8729CBF497D829EE15A</code></pre>
+<p>Add to /etc/pacman.conf, then run sudo pacman -Syu bobine:</p>
+<pre><code>[bobine]
+SigLevel = Required DatabaseOptional
+Server = https://packages.bobine.fit/arch/canary/$arch</code></pre>
+</section>
+</div>
+<div>
+<section>
+<h2>Channels</h2>
+<p>Commands of this page: canary channel. Architectures: x86_64 and aarch64.</p>
+<p><a href="/">stable</a> · <a href="/beta/">beta</a> · canary</p>
+</section>
+<section>
+<h2>Repository indexes</h2>
+<p><a href="/debian/">debian/</a> · <a href="/fedora/">fedora/</a> · <a href="/arch/">arch/</a></p>
+</section>
+</div>
+</main>
+<footer>
+<p><a href="https://bobine.fit">bobine.fit</a> · <a href="https://bobine.fit/en/commands">Commands</a> · <a href="https://security.bobine.fit">Security</a> · <a href="https://github.com/FantasmaGlad/Bobine">GitHub</a> · <a href="/fr/canary/">Français</a></p>
+</footer>
+</body>
+</html>
