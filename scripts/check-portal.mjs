@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { CHANNELS, LANGUAGES, PAGES, pagePath } from "./channels.mjs";
 import { FINGERPRINT_GROUPED as FP, fingerprintErrors } from "./signing-key.mjs";
 
 const root = join(fileURLToPath(new URL(".", import.meta.url)), "..");
@@ -12,7 +13,7 @@ const errors = [];
 const gen = spawnSync(process.execPath, [join(root, "scripts/build-portal.mjs"), "--check"], { encoding: "utf8" });
 if (gen.status !== 0) errors.push(`stale pages: ${gen.stderr.trim()}`);
 
-for (const page of ["index.html", "fr/index.html"]) {
+for (const page of PAGES.map(([, , path]) => `${path.slice(1)}index.html`)) {
   const html = readFileSync(join(site, page), "utf8");
   for (const [, attrs] of html.matchAll(/<script\b([^>]*)>/gi)) if (!/^\s*src="\/assets\/[a-z-]+\.js"\s+defer\s*$/.test(attrs)) errors.push(`${page}: script other than those of the portal`);
   if (/<script\b[^>]*>[^<]+<\/script>/i.test(html)) errors.push(`${page}: inline script`);
@@ -24,7 +25,7 @@ for (const page of ["index.html", "fr/index.html"]) {
   }
 }
 
-for (const file of ["llms.txt", "fr/llms.txt"]) {
+for (const file of LANGUAGES.map((lang) => `${pagePath(lang, CHANNELS[0]).slice(1)}llms.txt`)) {
   const text = readFileSync(join(site, file), "utf8");
   for (const [url] of text.matchAll(/https?:\/\/[^\s)`>]*[.,;:](?=\s|$)/g)) errors.push(`${file}: punctuation attached to the link ${url}`);
   for (const [, ref] of text.matchAll(/\]\(https:\/\/packages\.bobine\.fit(\/[^\s)]*)\)/g)) {

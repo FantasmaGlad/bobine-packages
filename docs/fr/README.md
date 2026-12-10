@@ -22,49 +22,22 @@
   <a href="https://github.com/FantasmaGlad/bobine-packages/actions/workflows/verify-repo.yml"><img src="https://github.com/FantasmaGlad/bobine-packages/actions/workflows/verify-repo.yml/badge.svg?branch=main" alt="Verify"></a>
 </p>
 
-## Clé et canaux
+## Installer
 
-Clé de signature sur [packages.bobine.fit/bobine.gpg](https://packages.bobine.fit/bobine.gpg). Canaux : `stable`, `beta`, `canary` (remplacer `stable` ci-dessous).
+Commandes pour Debian, Ubuntu, Fedora, RHEL et Arch Linux :
+
+| Canal | Page |
+| :--- | :--- |
+| stable | [packages.bobine.fit/fr](https://packages.bobine.fit/fr/) |
+| beta | [packages.bobine.fit/fr/beta](https://packages.bobine.fit/fr/beta/) |
+| canary | [packages.bobine.fit/fr/canary](https://packages.bobine.fit/fr/canary/) |
+
+## Clé de signature
+
+[packages.bobine.fit/bobine.gpg](https://packages.bobine.fit/bobine.gpg)
 
 ```text
 B77D 96D7 2F84 F36A CAA3  F872 9CBF 497D 829E E15A
-```
-
-## <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Icons/distros/debian.svg" width="20" height="20" valign="middle" alt="Debian"> Debian, Ubuntu (APT)
-
-```bash
-url=https://packages.bobine.fit
-sudo install -m 0755 -d /etc/apt/keyrings
-curl -fsSL "$url/bobine.gpg" \
-  | sudo gpg --dearmor --yes -o /etc/apt/keyrings/bobine.gpg
-echo "deb [signed-by=/etc/apt/keyrings/bobine.gpg] $url/debian stable main" \
-  | sudo tee /etc/apt/sources.list.d/bobine.list > /dev/null
-sudo apt update && sudo apt install bobine
-```
-
-## <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Icons/distros/fedora.svg" width="20" height="20" valign="middle" alt="Fedora"> Fedora 41+ (DNF 5)
-
-```bash
-repo=https://packages.bobine.fit/fedora/bobine-stable.repo
-sudo dnf config-manager addrepo --from-repofile="$repo"
-sudo dnf install bobine
-```
-
-Fedora 39 et 40, RHEL 10 (DNF 4) : `sudo dnf config-manager --add-repo "$repo"`.
-
-## <img src="https://raw.githubusercontent.com/FantasmaGlad/Bobine/main/Assets/Icons/distros/arch.svg" width="20" height="20" valign="middle" alt="Arch Linux"> Arch Linux (pacman)
-
-```bash
-curl -fsSL https://packages.bobine.fit/bobine.gpg | sudo pacman-key --add -
-sudo pacman-key --lsign-key B77D96D72F84F36ACAA3F8729CBF497D829EE15A
-```
-
-Ajouter à `/etc/pacman.conf`, puis lancer `sudo pacman -Syu bobine` :
-
-```ini
-[bobine]
-SigLevel = Required DatabaseOptional
-Server = https://packages.bobine.fit/arch/stable/$arch
 ```
 
 ## Licence
