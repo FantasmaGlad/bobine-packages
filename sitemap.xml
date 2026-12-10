@@ -8,9 +8,33 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://packages.bobine.fit/"/>
   </url>
   <url>
+    <loc>https://packages.bobine.fit/beta/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://packages.bobine.fit/beta/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://packages.bobine.fit/fr/beta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://packages.bobine.fit/beta/"/>
+  </url>
+  <url>
+    <loc>https://packages.bobine.fit/canary/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://packages.bobine.fit/canary/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://packages.bobine.fit/fr/canary/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://packages.bobine.fit/canary/"/>
+  </url>
+  <url>
     <loc>https://packages.bobine.fit/fr/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://packages.bobine.fit/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://packages.bobine.fit/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://packages.bobine.fit/"/>
+  </url>
+  <url>
+    <loc>https://packages.bobine.fit/fr/beta/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://packages.bobine.fit/beta/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://packages.bobine.fit/fr/beta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://packages.bobine.fit/beta/"/>
+  </url>
+  <url>
+    <loc>https://packages.bobine.fit/fr/canary/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://packages.bobine.fit/canary/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://packages.bobine.fit/fr/canary/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://packages.bobine.fit/canary/"/>
   </url>
 </urlset>

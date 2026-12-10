@@ -8,7 +8,9 @@ English : https://packages.bobine.fit/llms.txt
 - Empreinte : `B77D 96D7 2F84 F36A CAA3 F872 9CBF 497D 829E E15A`
 - packages.bobine.fit est le seul hôte des dépôts : apt.bobine.fit, rpm.bobine.fit et arch.bobine.fit redirigent ici.
 
-## Debian, Ubuntu (APT)
+## canal stable
+
+### Debian, Ubuntu (APT)
 
 ```sh
 sudo install -m 0755 -d /etc/apt/keyrings
@@ -17,7 +19,7 @@ echo "deb [signed-by=/etc/apt/keyrings/bobine.gpg] https://packages.bobine.fit/d
 sudo apt update && sudo apt install bobine
 ```
 
-## Fedora, RHEL (DNF)
+### Fedora, RHEL (DNF)
 
 DNF 5 (Fedora 41 et suivantes) :
 
@@ -33,7 +35,7 @@ sudo dnf config-manager --add-repo https://packages.bobine.fit/fedora/bobine-sta
 sudo dnf install bobine
 ```
 
-## Arch Linux (Pacman)
+### Arch Linux (Pacman)
 
 ```sh
 curl -fsSL https://packages.bobine.fit/bobine.gpg | sudo pacman-key --add -
@@ -48,9 +50,89 @@ SigLevel = Required DatabaseOptional
 Server = https://packages.bobine.fit/arch/stable/$arch
 ```
 
-## Canaux
+## canal beta
 
-Remplacez stable par beta ou canary pour suivre un autre canal. Architectures : x86_64 et aarch64.
+### Debian, Ubuntu (APT)
+
+```sh
+sudo install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://packages.bobine.fit/bobine.gpg | sudo gpg --dearmor --yes -o /etc/apt/keyrings/bobine.gpg
+echo "deb [signed-by=/etc/apt/keyrings/bobine.gpg] https://packages.bobine.fit/debian beta main" | sudo tee /etc/apt/sources.list.d/bobine.list
+sudo apt update && sudo apt install bobine
+```
+
+### Fedora, RHEL (DNF)
+
+DNF 5 (Fedora 41 et suivantes) :
+
+```sh
+sudo dnf config-manager addrepo --from-repofile=https://packages.bobine.fit/fedora/bobine-beta.repo
+sudo dnf install bobine
+```
+
+DNF 4 (Fedora 39 et 40, RHEL 10) :
+
+```sh
+sudo dnf config-manager --add-repo https://packages.bobine.fit/fedora/bobine-beta.repo
+sudo dnf install bobine
+```
+
+### Arch Linux (Pacman)
+
+```sh
+curl -fsSL https://packages.bobine.fit/bobine.gpg | sudo pacman-key --add -
+sudo pacman-key --lsign-key B77D96D72F84F36ACAA3F8729CBF497D829EE15A
+```
+
+Ajoutez à /etc/pacman.conf, puis lancez sudo pacman -Syu bobine :
+
+```ini
+[bobine]
+SigLevel = Required DatabaseOptional
+Server = https://packages.bobine.fit/arch/beta/$arch
+```
+
+## canal canary
+
+### Debian, Ubuntu (APT)
+
+```sh
+sudo install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://packages.bobine.fit/bobine.gpg | sudo gpg --dearmor --yes -o /etc/apt/keyrings/bobine.gpg
+echo "deb [signed-by=/etc/apt/keyrings/bobine.gpg] https://packages.bobine.fit/debian canary main" | sudo tee /etc/apt/sources.list.d/bobine.list
+sudo apt update && sudo apt install bobine
+```
+
+### Fedora, RHEL (DNF)
+
+DNF 5 (Fedora 41 et suivantes) :
+
+```sh
+sudo dnf config-manager addrepo --from-repofile=https://packages.bobine.fit/fedora/bobine-canary.repo
+sudo dnf install bobine
+```
+
+DNF 4 (Fedora 39 et 40, RHEL 10) :
+
+```sh
+sudo dnf config-manager --add-repo https://packages.bobine.fit/fedora/bobine-canary.repo
+sudo dnf install bobine
+```
+
+### Arch Linux (Pacman)
+
+```sh
+curl -fsSL https://packages.bobine.fit/bobine.gpg | sudo pacman-key --add -
+sudo pacman-key --lsign-key B77D96D72F84F36ACAA3F8729CBF497D829EE15A
+```
+
+Ajoutez à /etc/pacman.conf, puis lancez sudo pacman -Syu bobine :
+
+```ini
+[bobine]
+SigLevel = Required DatabaseOptional
+Server = https://packages.bobine.fit/arch/canary/$arch
+```
 
 ## Index des dépôts
 
