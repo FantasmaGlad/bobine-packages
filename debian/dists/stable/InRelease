@@ -5,8 +5,8 @@ Origin: Bobine
 Label: Bobine
 Suite: stable
 Codename: stable
-Date: Mon, 14 Dec 2026 01:40:08 UTC
-Valid-Until: Tue, 14 Dec 2027 01:40:08 UTC
+Date: Mon, 14 Dec 2026 21:00:16 UTC
+Valid-Until: Tue, 14 Dec 2027 21:00:16 UTC
 Architectures: amd64 arm64
 Components: main
 Description: Depot officiel Bobine - Canal Stable
@@ -33,17 +33,17 @@ SHA256:
  bb3e672fd2679a5a4269d88688b17af0afa162ecdeef0b7864f22b0dde009a6f 131 main/binary-arm64/Release
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEElBtvUmpyWfRpTPS8G10YqXb6rRUFAmsfSPgACgkQG10YqXb6
-rRU8lBAAhBb2k7iLhzqUfPZxELvdGJxlOrJEzPpALegcKeqizHXos+vYXNRd6crP
-jyb8j7X7xZO0eOnVNJ7omZ7Eo66LJ10lkOxi+iLRDayVt2OiI9SR+HuIanLilTkC
-HVcbHztGvkeM8TjEJQjhQnnyZPDoWvT96ptE2rd6iowdFVXWoDYdJF9XfYKnaeEo
-5UzeyTIW3sZewjPx5bcGE8BSRxiceyoDfuBg+VgN53OYl9y4cL6k/Ux7bll3tj2H
-H/hnFtJ0spAqs+ULhDAclJKVP/N6MAwiGM6ttL69GhY+nT1Bdl26KHNVcFsNC6pj
-NOGjQDkpSsX5K3JoaO4tmGGwt4SoOz+queZIYssj+grYs0BMXBpJb+o5zeUflnmP
-Fbu495cso2l3BwKalsVhnW+eJPtyPx9o6iJkwJGOq7GBxMFLo+NTSu533JEvPcAc
-yJNcPzt1H+me/GvcqtsBpoa1+gSw8y6UI9CvfTKcynqD7oky+t11S5GReOqcXJty
-mA1TzcmBS2/qwC3+J1l3yrlScV/3grfYDLCHaB9fqqQUiUpi64OjrfwZDJyX6JUp
-O1iVSnntNTh5XH77ltnsTkhw/0WIYFpA07BIbl+Sj7kO/WTAZKV/if9mJ8G5CLDP
-G+CIRmRwlrw47nZm0FOZKgzQz4hlrLjIYd5AFEPnWu9u9xfTlAo=
-=61tm
+iQIzBAEBCgAdFiEElBtvUmpyWfRpTPS8G10YqXb6rRUFAmsgWOAACgkQG10YqXb6
+rRVWgxAAoN/mgEwOyJGx09V0F1KZbnZtb/xuDV8Q0p+T+WaOOju3eSIaPxMheBQb
+41S6uWlSkPlwWPn1RaS/9o9cLqWcic6EMU3ZYapI5TTemvx+dXcjgB6Gpx8ZLAAm
+REeUyxswo9YF9T5KJ+YjfDiE6ZQR99f/LhPAbgIkNUKmEFezoWQv47+zI1tWhks8
+pPn/138PT4OKVz49rh5O12x/6sQSwyxu2T8vCuw41rjZYCsT5ht1GJjFxx3rBw+I
+iTKaajSSqJRdPZLhsERCa/x2gOuU70t1Z210PvFAIJ5lnzGEjN91KFp+nEMHs/dt
+08HVC2lnZxEoJQl0jYQipVtnT+tdJV75GFWFOFGIJWmrQyrYoEU8Wa1GFTAuhjGC
+Twu3UMsFoXRi6YzykA6cFsAh4FqFEgYb2uCFPCe1FUXXTyA4xiMYJqocEDUPSo31
+Mx/KpZtIxfCMp5Gk3L2HYDgqQRO4WARJHPf6XWJolvwbHu2hwYrmmUw+VZrx7EXZ
+XUww2FibD4oq2/oXO05pWEEPlk1IadluGZ3Uxi5K03GOrf8zhxI/hWlltnXBa9RU
+nMbO2Gv+EWBf0AHnJ8cjZ4fAnOr3hB2KScDxz4x6dv3pH4XXTSgxeIO/qoWAKNEJ
+CKMwlW06aL+pTBP1seqDbMvlnIUMttMxQsrkNXsguJng7XRzCZQ=
+=mjv2
 -----END PGP SIGNATURE-----

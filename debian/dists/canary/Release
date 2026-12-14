@@ -2,8 +2,8 @@ Origin: Bobine
 Label: Bobine
 Suite: canary
 Codename: canary
-Date: Mon, 14 Dec 2026 01:43:28 UTC
-Valid-Until: Wed, 13 Jan 2027 01:43:28 UTC
+Date: Mon, 14 Dec 2026 21:00:16 UTC
+Valid-Until: Wed, 13 Jan 2027 21:00:16 UTC
 Architectures: amd64 arm64
 Components: main
 Description: Depot officiel Bobine - Canal Canary (Rolling)

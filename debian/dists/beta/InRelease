@@ -5,8 +5,8 @@ Origin: Bobine
 Label: Bobine
 Suite: beta
 Codename: beta
-Date: Wed, 09 Dec 2026 22:08:27 UTC
-Valid-Until: Thu, 09 Dec 2027 22:08:27 UTC
+Date: Mon, 14 Dec 2026 21:00:16 UTC
+Valid-Until: Tue, 14 Dec 2027 21:00:16 UTC
 Architectures: amd64 arm64
 Components: main
 Description: Depot officiel Bobine - Canal Beta (Curated)
@@ -33,17 +33,17 @@ SHA256:
  4a8e6c481a0ff602746afe2e0c0b0b3ecacb56be5aa842b98991ad8640bb85a9 137 main/binary-arm64/Release
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEElBtvUmpyWfRpTPS8G10YqXb6rRUFAmsZ0VsACgkQG10YqXb6
-rRVS6Q/9E3Zb5jj28uCeBiWlqvZQ8mIJ9E+6keKUHDo2vPZ+bLln5pGzwajgFvo6
-U7f0jVYzBqk4uinivAOCcwMkX3HXbOILV5H0Mj0Wd7QZqQp02+Ep351GfDVWoW3m
-TFA3QPvP+Dm+QBSSXCMBRk45Pv/a6DrWbOpI9Rtfl5nO7utKnk09msysffFSjmxZ
-uWsCMlaI5fWzJ70yU6xZHE4gpcIBzN75+j7GnqStu2Uiu4q+TyQLCtm3mCquAN40
-XQFX8kcfnoDhJgl1lLXIGawee+cLA26nFjCoskbO1ePx1W4dCCEEqGBiYmy0yknv
-Fp40/0jLNm1tHHVfuYTVg1z85wQWP5s8c9yYE3xnGy1qZhzA7fR7DLyIFQFTa3rF
-8gMAVeAumMf+Vfd3+TEXZhC4xLsU6GntO9I8i4mZBf5DizFHeHAlLmzxb2jLkVeK
-73X+DeGF0vdtFsdShbJeKVORZuJBMCqSqhA/K5Dfxc6I3ukBOPh2YSvHjP7pcuWl
-ViwbEpq62HqVO5t2agcF+zYPqIR8muSkb6+9dTupszl556dSn86ZRd50k61APyTz
-xu+bMjSh7UTda6PJT7kB3eyl26MehJai4uxcgHZJyiUwEcwMcQvsWmpTnYdXsVkV
-qFJKCIehWAjCyAeTzJ1N9kHCY3Yoebh8Aux2WoiRZK9krj/G2uU=
-=E4Qw
+iQIzBAEBCgAdFiEElBtvUmpyWfRpTPS8G10YqXb6rRUFAmsgWOAACgkQG10YqXb6
+rRV2Jw/+KSiODgTpBo9oL68zujVYmy8/drni+6A6mBoHi5lL6XeNIZHdpCzxpbCg
+YYTuRDe+F7+vI8Jrb6/1EAY02GUp3luoYEPZU6haQXyYzi5IzmTFSGRdlQ2dolGT
+HfjYVYAnZPYrLvBRLCHoYoALfmaPFNhu872w+S0NWCcyKp0ogm/vMT/W1y7QLoBz
+Xy26Abeus6F3iUyEbjSsXfzK4fb0VHzJsRu22wxUFkiUZcKXqduGHONdzlSW1LTh
+b/pV10DIpCmdOP6XYbligSYau/j9BZoPbNaMHfnL/I3fv1MKzsekdi5tfTvxcM2s
+v60MunlXnzOyW127ZskVpg5PH5uNtf1gNGUtLOd7ZiWTAd+DjXvLJ7e01pjPcXoo
+N7OkwUO/05utFJj44Dq5dbH4BbxYtcxaW0qWTkSNFo50EZP5/1QMNq4oC7gxJRbF
+nk5oSvNcjzYMCG4+bGzWAblyHN2YCiRD3klVlSwPuKuD8+KZjEUAvFjCZVyXh/er
+VXj3nNSWWt4bHU4SH/xuuBl1OeWHklW1KaleOKueE1bDpOdye7k+F08lDVmYmn/q
+WVMI0QiA1hA9ze/ntRvVCjn7J9xJDxqWEaL0CAmqlXl3qrIcAqn9g5ge7ax/6/i6
+/sxeMdJKikF73M/56mdbYvH/wqQTutxrHEgwnhkftIreKZtcwDk=
+=SQJL
 -----END PGP SIGNATURE-----
