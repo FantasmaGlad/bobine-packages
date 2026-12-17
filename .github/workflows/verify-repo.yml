@@ -59,7 +59,7 @@ jobs:
 
   verify:
     name: Cryptographic & Structural Check
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: read
@@ -164,7 +164,7 @@ jobs:
     name: Publish validated portal
     needs: verify
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: write # push the portal pages to gh-pages

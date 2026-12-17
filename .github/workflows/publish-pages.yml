@@ -16,7 +16,7 @@ concurrency:
 jobs:
   build:
     name: Verify the package site and archive it
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: read
@@ -52,7 +52,7 @@ jobs:
   deploy:
     name: Deploy packages.bobine.fit
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       pages: write # publish the site with actions/deploy-pages
