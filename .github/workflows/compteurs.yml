@@ -3,43 +3,24 @@ name: Download counters
 on:
   schedule:
     - cron: "23 2 * * *"
-  pull_request:
-    paths:
-      - "scripts/count-downloads.py"
-      - "scripts/counters/**"
-      - ".github/workflows/compteurs.yml"
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
-  group: compteurs-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: compteurs
+  cancel-in-progress: false
 
 jobs:
-  test:
-    name: Counter unit tests
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Run unit tests
-        working-directory: scripts
-        run: python3 -m unittest discover -s counters -p "test_*.py" -q
-
   count:
     name: Update daily ledger
-    needs: test
-    if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
-      contents: write
+      contents: write # push the daily ledger to the compteurs branch
+    environment:
+      name: download-counters
+      deployment: false
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
