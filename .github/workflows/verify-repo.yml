@@ -133,6 +133,33 @@ jobs:
         working-directory: scripts
         run: python3 -m unittest discover -s counters -p "test_*.py" -q
 
+  bobine-scripts:
+    name: Pinned Bobine scripts match the Stable release
+    needs: [scope]
+    if: needs.scope.outputs.code == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare the pinned verification scripts with the latest Stable tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          pin=$(sed -n 's/^ *ref: \([0-9a-f]\{40\}\)$/\1/p' .github/workflows/publish-pages.yml)
+          [ -n "$pin" ] || { echo "::error::no pinned Bobine commit in publish-pages.yml"; exit 1; }
+          tag=$(gh release view --repo FantasmaGlad/Bobine --json tagName --jq .tagName)
+          for f in verify-package-repository.py verify-package-repository-refusals.py; do
+            pinned=$(gh api "repos/FantasmaGlad/Bobine/contents/scripts/ci/$f?ref=$pin" --jq .sha)
+            stable=$(gh api "repos/FantasmaGlad/Bobine/contents/scripts/ci/$f?ref=$tag" --jq .sha)
+            echo "$f: $pinned at $pin, $stable at $tag"
+            [ "$pinned" = "$stable" ] || { echo "::error::scripts/ci/$f differs between $pin and $tag: move the ref of publish-pages.yml"; exit 1; }
+          done
+
   publish-portal:
     name: Publish validated portal
     needs: verify
@@ -256,7 +283,7 @@ jobs:
   ci-ok:
     name: ci-ok
     if: always()
-    needs: [scope, verify, counters, workflow-checks, codeql]
+    needs: [scope, verify, counters, bobine-scripts, workflow-checks, codeql]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions: {}
@@ -266,6 +293,7 @@ jobs:
           SCOPE: ${{ needs.scope.result }}
           VERIFY: ${{ needs.verify.result }}
           COUNTERS: ${{ needs.counters.result }}
+          SCRIPTS: ${{ needs.bobine-scripts.result }}
           WORKFLOWS: ${{ needs.workflow-checks.result }}
           CODEQL: ${{ needs.codeql.result }}
           CODE_SCOPE: ${{ needs.scope.outputs.code }}
@@ -285,6 +313,7 @@ jobs:
           check scope "$SCOPE" true
           check verify "$VERIFY" true
           check counters "$COUNTERS" "$COUNTERS_SCOPE"
+          check bobine-scripts "$SCRIPTS" "$CODE_SCOPE"
           check workflow-checks "$WORKFLOWS" "$WORKFLOWS_SCOPE"
           check codeql "$CODEQL" "$CODE_SCOPE"
           exit "$fail"
