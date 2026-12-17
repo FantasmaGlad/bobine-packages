@@ -9,20 +9,60 @@ on:
       - "LICENSE"
   pull_request:
     branches: [main]
+  schedule:
+    - cron: "47 4 * * 2"
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: verify-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  scope:
+    name: Scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      code: ${{ steps.scope.outputs.code }}
+      workflows: ${{ steps.scope.outputs.workflows }}
+      counters: ${{ steps.scope.outputs.counters }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_REF}" = "refs/heads/gh-pages" ]; then
+            printf 'code=false\nworkflows=false\ncounters=false\n' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "${GITHUB_EVENT_NAME}" != "pull_request" ]; then
+            printf 'code=true\nworkflows=true\ncounters=true\n' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          changed=$(git diff --name-only "$BASE" HEAD)
+          code=false
+          workflows=false
+          counters=false
+          if grep -qvE '(\.md$|^docs/|^LICENSE$)' <<< "$changed"; then code=true; fi
+          if grep -q '^\.github/' <<< "$changed"; then workflows=true; fi
+          if grep -qE '^(scripts/count-downloads\.py|scripts/counters/|\.github/workflows/compteurs\.yml)' <<< "$changed"; then counters=true; fi
+          printf 'code=%s\nworkflows=%s\ncounters=%s\n' "$code" "$workflows" "$counters" >> "$GITHUB_OUTPUT"
+
   verify:
     name: Cryptographic & Structural Check
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
+    permissions:
+      contents: read
     defaults:
       run:
         working-directory: ${{ github.ref == 'refs/heads/gh-pages' && '.' || 'site' }}
@@ -77,14 +117,57 @@ jobs:
             done < <(find arch -name "*.sig" -print0)
           fi
 
+  counters:
+    name: Counter unit tests
+    needs: [scope]
+    if: needs.scope.outputs.counters == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run unit tests
+        working-directory: scripts
+        run: python3 -m unittest discover -s counters -p "test_*.py" -q
+
+  bobine-scripts:
+    name: Pinned Bobine scripts match the Stable release
+    needs: [scope]
+    if: needs.scope.outputs.code == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare the pinned verification scripts with the latest Stable tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          pin=$(sed -n 's/^ *ref: \([0-9a-f]\{40\}\)$/\1/p' .github/workflows/publish-pages.yml)
+          [ -n "$pin" ] || { echo "::error::no pinned Bobine commit in publish-pages.yml"; exit 1; }
+          tag=$(gh release view --repo FantasmaGlad/Bobine --json tagName --jq .tagName)
+          for f in verify-package-repository.py verify-package-repository-refusals.py; do
+            pinned=$(gh api "repos/FantasmaGlad/Bobine/contents/scripts/ci/$f?ref=$pin" --jq .sha)
+            stable=$(gh api "repos/FantasmaGlad/Bobine/contents/scripts/ci/$f?ref=$tag" --jq .sha)
+            echo "$f: $pinned at $pin, $stable at $tag"
+            [ "$pinned" = "$stable" ] || { echo "::error::scripts/ci/$f differs between $pin and $tag: move the ref of publish-pages.yml"; exit 1; }
+          done
+
   publish-portal:
     name: Publish validated portal
     needs: verify
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
-      contents: write
+      contents: write # push the portal pages to gh-pages
     concurrency:
       group: publish-portal
       cancel-in-progress: false
@@ -120,14 +203,15 @@ jobs:
           GIT_CONFIG_VALUE_0: '!f() { echo username=x-access-token; echo "password=${GH_TOKEN}"; }; f'
         run: |
           set -euo pipefail
-          git config user.name fanta
-          git config user.email 193235053+FantasmaGlad@users.noreply.github.com
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- '*.html' assets .well-known favicon.ico robots.txt sitemap.xml llms.txt fr/llms.txt CNAME .nojekyll
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "fix(portal): publish the validated pages and assets"
-          for _ in 1 2 3; do
+          for attempt in 1 2 3; do
             git pull --rebase origin gh-pages
             if git push origin HEAD:gh-pages; then exit 0; fi
+            echo "::warning::gh-pages moved during the push (attempt $attempt of 3)"
           done
           exit 1
 
@@ -135,25 +219,28 @@ jobs:
     name: Publish the package site
     needs: [verify, publish-portal]
     if: >-
-      always() && !cancelled() && github.event_name != 'pull_request' &&
+      always() && !cancelled() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
       (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/gh-pages') &&
       needs.verify.result == 'success' &&
       contains(fromJSON('["success", "skipped"]'), needs.publish-portal.result)
     uses: ./.github/workflows/publish-pages.yml # zizmor: ignore[self-repository] actionlint 1.7.12 rejects uses: $/ (rhysd/actionlint#711)
     permissions:
       contents: read
-      pages: write
-      id-token: write
-      deployments: write
-      actions: write
+      pages: write # ceiling of the deployment job of publish-pages.yml
+      id-token: write # ceiling of the deployment job of publish-pages.yml
+      deployments: write # ceiling of the deployment job of publish-pages.yml
+      actions: write # ceiling of the deployment job of publish-pages.yml
     secrets:
       CLOUDFLARE_CACHE_PURGE_TOKEN: ${{ secrets.CLOUDFLARE_CACHE_PURGE_TOKEN }}
 
   workflow-checks:
     name: Workflow checks (actionlint, zizmor)
-    if: github.ref != 'refs/heads/gh-pages'
+    needs: [scope]
+    if: needs.scope.outputs.workflows == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -165,16 +252,17 @@ jobs:
       - name: zizmor
         env:
           GH_TOKEN: ${{ github.token }}
-        run: zizmor --format plain .
+        run: zizmor --persona auditor --format plain .
 
   codeql:
     name: CodeQL (${{ matrix.language }})
-    if: github.ref != 'refs/heads/gh-pages'
+    needs: [scope]
+    if: needs.scope.outputs.code == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
       contents: read
-      security-events: write
+      security-events: write # upload the CodeQL results
     strategy:
       fail-fast: false
       matrix:
@@ -187,6 +275,45 @@ jobs:
         with:
           languages: ${{ matrix.language }}
           build-mode: none
+          queries: security-and-quality
       - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           category: /language:${{ matrix.language }}
+
+  ci-ok:
+    name: ci-ok
+    if: always()
+    needs: [scope, verify, counters, bobine-scripts, workflow-checks, codeql]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Every applicable check is green
+        env:
+          SCOPE: ${{ needs.scope.result }}
+          VERIFY: ${{ needs.verify.result }}
+          COUNTERS: ${{ needs.counters.result }}
+          SCRIPTS: ${{ needs.bobine-scripts.result }}
+          WORKFLOWS: ${{ needs.workflow-checks.result }}
+          CODEQL: ${{ needs.codeql.result }}
+          CODE_SCOPE: ${{ needs.scope.outputs.code }}
+          WORKFLOWS_SCOPE: ${{ needs.scope.outputs.workflows }}
+          COUNTERS_SCOPE: ${{ needs.scope.outputs.counters }}
+        run: |
+          set -eu
+          fail=0
+          check() {
+            if [ "$2" = success ] || { [ "$2" = skipped ] && [ "$3" = false ]; }; then
+              echo "$1: $2"
+            else
+              echo "::error::$1: $2"
+              fail=1
+            fi
+          }
+          check scope "$SCOPE" true
+          check verify "$VERIFY" true
+          check counters "$COUNTERS" "$COUNTERS_SCOPE"
+          check bobine-scripts "$SCRIPTS" "$CODE_SCOPE"
+          check workflow-checks "$WORKFLOWS" "$WORKFLOWS_SCOPE"
+          check codeql "$CODEQL" "$CODE_SCOPE"
+          exit "$fail"
