@@ -7,13 +7,19 @@ on:
         required: true
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
+
+concurrency:
+  group: publish-pages
+  cancel-in-progress: false
 
 jobs:
   build:
+    name: Verify the package site and archive it
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -44,17 +50,15 @@ jobs:
           path: site
 
   deploy:
+    name: Deploy packages.bobine.fit
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    concurrency:
-      group: pages-package-site
-      cancel-in-progress: false
     permissions:
-      pages: write
-      id-token: write
-      deployments: write
-      actions: write
+      pages: write # publish the site with actions/deploy-pages
+      id-token: write # OIDC token required by actions/deploy-pages
+      deployments: write # delete the previous deployments
+      actions: write # delete the site artifact of this run
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

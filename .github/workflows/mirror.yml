@@ -10,8 +10,7 @@ on:
     - cron: '17 */6 * * *'
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: mirror
@@ -23,6 +22,10 @@ jobs:
     if: github.repository_owner == 'FantasmaGlad' && github.actor != 'dependabot[bot]'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    permissions: {}
+    environment:
+      name: gitlab-mirror
+      deployment: false
     steps:
       - name: Copy branches and tags except gh-pages
         env:

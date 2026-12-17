@@ -10,8 +10,7 @@ on:
       - ".github/workflows/compteurs.yml"
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: compteurs-${{ github.ref }}
@@ -39,7 +38,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
-      contents: write
+      contents: write # push the daily ledger to the compteurs branch
+    environment:
+      name: download-counters
+      deployment: false
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
