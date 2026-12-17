@@ -176,14 +176,15 @@ jobs:
           GIT_CONFIG_VALUE_0: '!f() { echo username=x-access-token; echo "password=${GH_TOKEN}"; }; f'
         run: |
           set -euo pipefail
-          git config user.name fanta
-          git config user.email 193235053+FantasmaGlad@users.noreply.github.com
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- '*.html' assets .well-known favicon.ico robots.txt sitemap.xml llms.txt fr/llms.txt CNAME .nojekyll
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "fix(portal): publish the validated pages and assets"
-          for _ in 1 2 3; do
+          for attempt in 1 2 3; do
             git pull --rebase origin gh-pages
             if git push origin HEAD:gh-pages; then exit 0; fi
+            echo "::warning::gh-pages moved during the push (attempt $attempt of 3)"
           done
           exit 1
 
