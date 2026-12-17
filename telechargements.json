@@ -6,22 +6,22 @@
     "repositories",
     "channels"
   ],
-  "counted_until": "2026-12-15",
-  "total": 686,
-  "raw": 1872,
+  "counted_until": "2026-12-16",
+  "total": 694,
+  "raw": 1889,
   "github": {
-    "total": 679,
-    "installer": 293,
-    "package": 232,
-    "android": 154,
-    "all_files": 1865
+    "total": 685,
+    "installer": 295,
+    "package": 234,
+    "android": 156,
+    "all_files": 1880
   },
-  "repositories": 7,
+  "repositories": 9,
   "channels": {
-    "apt": 6,
+    "apt": 8,
     "dnf": 0,
     "pacman": 1,
-    "site": 548,
+    "site": 558,
     "homebrew": 1,
     "script": 1
   }
