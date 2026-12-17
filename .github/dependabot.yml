@@ -3,16 +3,24 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
+      day: monday
     cooldown:
       default-days: 7
     commit-message:
       prefix: "ci(deps)"
+    groups:
+      github-actions:
+        patterns: ["*"]
   - package-ecosystem: pip
     directory: /.github/pip
     schedule:
-      interval: monthly
+      interval: weekly
+      day: monday
     cooldown:
       default-days: 7
     commit-message:
       prefix: "ci(deps)"
+    groups:
+      workflow-checks:
+        patterns: ["*"]
