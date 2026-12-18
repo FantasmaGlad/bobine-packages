@@ -32,8 +32,10 @@ jobs:
       counters: ${{ steps.scope.outputs.counters }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: github.event_name == 'pull_request'
         with:
-          fetch-depth: 0
+          fetch-depth: 1
+          sparse-checkout: .github
           persist-credentials: false
       - id: scope
         env:
@@ -48,6 +50,7 @@ jobs:
             printf 'code=true\nworkflows=true\ncounters=true\n' >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          git fetch --quiet --no-tags --depth=1 origin "$BASE"
           changed=$(git diff --name-only "$BASE" HEAD)
           code=false
           workflows=false
