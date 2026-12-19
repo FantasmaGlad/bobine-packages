@@ -37,7 +37,7 @@ for (const file of LANGUAGES.map((lang) => `${pagePath(lang, CHANNELS[0]).slice(
 const KEY_COPIES = [
   ["README.md", true],
   ["docs/fr/README.md", true],
-  [".github/workflows/verify-repo.yml", true],
+  ["scripts/verify-portal-tree.sh", true],
   ["docs/SECURITY.md", false],
 ];
 for (const [file, exclusive] of KEY_COPIES) {

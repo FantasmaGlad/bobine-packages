@@ -2,7 +2,7 @@ name: Verify Package Repository Integrity
 
 on:
   push:
-    branches: [main, gh-pages]
+    branches: [main]
     paths-ignore:
       - "**/*.md"
       - "docs/**"
@@ -12,6 +12,11 @@ on:
   schedule:
     - cron: "47 4 * * 2"
   workflow_dispatch:
+    inputs:
+      published_only:
+        description: Run only the checks that a publication of gh-pages needs
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -30,6 +35,7 @@ jobs:
       code: ${{ steps.scope.outputs.code }}
       workflows: ${{ steps.scope.outputs.workflows }}
       counters: ${{ steps.scope.outputs.counters }}
+      published: ${{ steps.scope.outputs.published }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: github.event_name == 'pull_request'
@@ -40,14 +46,15 @@ jobs:
       - id: scope
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
+          PUBLISHED_ONLY: ${{ inputs.published_only == true }}
         run: |
           set -euo pipefail
-          if [ "${GITHUB_REF}" = "refs/heads/gh-pages" ]; then
-            printf 'code=false\nworkflows=false\ncounters=false\n' >> "$GITHUB_OUTPUT"
+          if [ "$PUBLISHED_ONLY" = true ]; then
+            printf 'code=false\nworkflows=false\ncounters=false\npublished=true\n' >> "$GITHUB_OUTPUT"
             exit 0
           fi
           if [ "${GITHUB_EVENT_NAME}" != "pull_request" ]; then
-            printf 'code=true\nworkflows=true\ncounters=true\n' >> "$GITHUB_OUTPUT"
+            printf 'code=true\nworkflows=true\ncounters=true\npublished=true\n' >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git fetch --quiet --no-tags --depth=1 origin "$BASE"
@@ -58,7 +65,7 @@ jobs:
           if grep -qvE '(\.md$|^docs/|^LICENSE$)' <<< "$changed"; then code=true; fi
           if grep -q '^\.github/' <<< "$changed"; then workflows=true; fi
           if grep -qE '^(scripts/count-downloads\.py|scripts/counters/|\.github/workflows/compteurs\.yml)' <<< "$changed"; then counters=true; fi
-          printf 'code=%s\nworkflows=%s\ncounters=%s\n' "$code" "$workflows" "$counters" >> "$GITHUB_OUTPUT"
+          printf 'code=%s\nworkflows=%s\ncounters=%s\npublished=false\n' "$code" "$workflows" "$counters" >> "$GITHUB_OUTPUT"
 
   verify:
     name: Cryptographic & Structural Check
@@ -68,33 +75,47 @@ jobs:
       contents: read
     defaults:
       run:
-        working-directory: ${{ github.ref == 'refs/heads/gh-pages' && '.' || 'site' }}
+        working-directory: site
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-
-      - name: Verify OpenPGP Public Key
+      - name: Verify the OpenPGP public key and the portal pages
+        run: bash ../scripts/verify-portal-tree.sh
+      - name: Check the portal sources
         run: |
-          test -f bobine.gpg
-          FP=$(gpg --with-colons --import-options show-only --import bobine.gpg | awk -F: '/^fpr:/ { print $10; exit }')
-          echo "Detected fingerprint: $FP"
-          test "$FP" = "B77D96D72F84F36ACAA3F8729CBF497D829EE15A"
+          node ../scripts/check-portal.mjs
+          npm --prefix .. test
 
-      - name: Verify portal pages
-        run: |
-          test -f index.html
-          test -f fr/index.html
-          test -s assets/site.css
-          test -s favicon.ico
-          for f in CNAME .nojekyll robots.txt sitemap.xml llms.txt fr/llms.txt; do test -f "$f"; done
-          grep -q "packages.bobine.fit" CNAME
-          for family in debian fedora arch; do test -s "$family/index.html"; done
-          if [ -f "$GITHUB_WORKSPACE/scripts/check-portal.mjs" ]; then node "$GITHUB_WORKSPACE/scripts/check-portal.mjs"; fi
-          if [ -f "$GITHUB_WORKSPACE/package.json" ]; then npm --prefix "$GITHUB_WORKSPACE" test; fi
-
-      - name: Verify Published Repository Signatures (if present on branch)
+  verify-published:
+    name: Cryptographic & Structural Check of gh-pages
+    needs: [scope, verify, publish-portal]
+    if: >-
+      always() && !cancelled() && needs.scope.outputs.published == 'true' &&
+      needs.verify.result == 'success' &&
+      contains(fromJSON('["success", "skipped"]'), needs.publish-portal.result)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: source
+          sparse-checkout: scripts
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: gh-pages
+          path: published
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify the OpenPGP public key and the portal pages
+        working-directory: published
+        run: bash ../source/scripts/verify-portal-tree.sh
+      - name: Verify the repository signatures
+        working-directory: published
         run: |
           gpg --import bobine.gpg
           if [ -d debian/dists ]; then
@@ -189,14 +210,15 @@ jobs:
         run: |
           set -euo pipefail
           cd source/site
-          git ls-files -z -- '*.html' 'assets/**' 'favicon.ico' 'robots.txt' 'sitemap.xml' 'llms.txt' 'fr/llms.txt' 'CNAME' '.nojekyll' '.well-known/**' |
+          git ls-files -z -- '*.html' 'assets/**' 'favicon.ico' 'robots.txt' 'sitemap.xml' 'llms.txt' 'fr/llms.txt' 'CNAME' '.nojekyll' |
             tar --null -T - -cf - | tar -xf - -C ../../published
       - name: Remove retired portal files
         working-directory: published
         run: |
           git rm -rq --ignore-unmatch -- pong fr/pong icons assets/channels og-image.webp logo_bobine_entier.png \
             assets/pong.css assets/pong.js assets/site.js assets/NOTICE.md assets/branding-source.json \
-            assets/bobine-controls.css assets/bobine-themes.json assets/bobine-tokens.css
+            assets/bobine-controls.css assets/bobine-themes.json assets/bobine-tokens.css \
+            LICENSE README.md README.fr.md .well-known/security.txt
       - name: Publish without replacing package binaries
         working-directory: published
         env:
@@ -208,7 +230,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- '*.html' assets .well-known favicon.ico robots.txt sitemap.xml llms.txt fr/llms.txt CNAME .nojekyll
+          git add -- '*.html' assets favicon.ico robots.txt sitemap.xml llms.txt fr/llms.txt CNAME .nojekyll
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "fix(portal): publish the validated pages and assets"
           for attempt in 1 2 3; do
@@ -220,12 +242,10 @@ jobs:
 
   publish-pages:
     name: Publish the package site
-    needs: [verify, publish-portal]
+    needs: [verify-published]
     if: >-
       always() && !cancelled() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
-      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/gh-pages') &&
-      needs.verify.result == 'success' &&
-      contains(fromJSON('["success", "skipped"]'), needs.publish-portal.result)
+      github.ref == 'refs/heads/main' && needs.verify-published.result == 'success'
     uses: ./.github/workflows/publish-pages.yml # zizmor: ignore[self-repository] actionlint 1.7.12 rejects uses: $/ (rhysd/actionlint#711)
     permissions:
       contents: read
@@ -286,7 +306,7 @@ jobs:
   ci-ok:
     name: ci-ok
     if: always()
-    needs: [scope, verify, counters, bobine-scripts, workflow-checks, codeql]
+    needs: [scope, verify, verify-published, counters, bobine-scripts, workflow-checks, codeql]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions: {}
@@ -295,6 +315,7 @@ jobs:
         env:
           SCOPE: ${{ needs.scope.result }}
           VERIFY: ${{ needs.verify.result }}
+          PUBLISHED: ${{ needs.verify-published.result }}
           COUNTERS: ${{ needs.counters.result }}
           SCRIPTS: ${{ needs.bobine-scripts.result }}
           WORKFLOWS: ${{ needs.workflow-checks.result }}
@@ -302,6 +323,7 @@ jobs:
           CODE_SCOPE: ${{ needs.scope.outputs.code }}
           WORKFLOWS_SCOPE: ${{ needs.scope.outputs.workflows }}
           COUNTERS_SCOPE: ${{ needs.scope.outputs.counters }}
+          PUBLISHED_SCOPE: ${{ needs.scope.outputs.published }}
         run: |
           set -eu
           fail=0
@@ -315,6 +337,7 @@ jobs:
           }
           check scope "$SCOPE" true
           check verify "$VERIFY" true
+          check verify-published "$PUBLISHED" "$PUBLISHED_SCOPE"
           check counters "$COUNTERS" "$COUNTERS_SCOPE"
           check bobine-scripts "$SCRIPTS" "$CODE_SCOPE"
           check workflow-checks "$WORKFLOWS" "$WORKFLOWS_SCOPE"
