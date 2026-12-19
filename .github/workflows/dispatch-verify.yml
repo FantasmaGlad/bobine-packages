@@ -1,0 +1,24 @@
+name: Start the verification of main
+
+on:
+  push:
+    branches: [gh-pages]
+
+permissions: {}
+
+concurrency:
+  group: dispatch-verify
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    name: Dispatch verify-repo.yml on main
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write # start verify-repo.yml with workflow_dispatch
+    steps:
+      - name: Dispatch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run verify-repo.yml --repo "$GITHUB_REPOSITORY" --ref main -f published_only=true
