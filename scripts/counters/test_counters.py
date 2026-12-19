@@ -11,6 +11,13 @@ from unittest import TestCase, main, mock
 from counters import aggregate, cli, policy, sources
 
 
+CLI_ENVIRONMENT = {
+    "BOBINE_REPOSITORY": "FantasmaGlad/Bobine",
+    "CLOUDFLARE_ANALYTICS_TOKEN": "token",
+    "CLOUDFLARE_ZONE_ID": "zone",
+}
+
+
 def cf_group(path: str, status: int, count: int, method: str = "GET") -> dict:
     return {
         "count": count,
@@ -153,12 +160,28 @@ class SourceAndCliTests(TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             ledger = Path(tmp)
             with mock.patch.object(cli, "fetch_github_releases", return_value=counts):
-                with mock.patch.dict(os.environ, {"BOBINE_REPOSITORY": "FantasmaGlad/Bobine"}, clear=False):
-                    self.assertEqual(cli.main([str(ledger), "--github-only"]), 0)
+                with mock.patch.object(cli, "fetch_cloudflare_day", return_value=[]):
+                    with mock.patch.dict(os.environ, CLI_ENVIRONMENT, clear=False):
+                        self.assertEqual(cli.main([str(ledger), "2026-11-28"]), 0)
             data = json.loads((ledger / "telechargements.json").read_text(encoding="utf-8"))
             self.assertEqual(data["raw"], 60)
             self.assertEqual(data["total"], 14)
             self.assertEqual(json.loads((ledger / "raw.json").read_text(encoding="utf-8"))["message"], "60")
+
+    def test_a_missing_cloudflare_setting_stops_the_count(self):
+        for name in ("CLOUDFLARE_ANALYTICS_TOKEN", "CLOUDFLARE_ZONE_ID"):
+            with tempfile.TemporaryDirectory() as tmp:
+                ledger = Path(tmp)
+                environment = {**CLI_ENVIRONMENT, name: ""}
+                with mock.patch.object(cli, "fetch_github_releases") as github:
+                    with mock.patch.object(cli, "fetch_cloudflare_day") as cloudflare:
+                        with mock.patch.dict(os.environ, environment, clear=False):
+                            with self.assertRaises(SystemExit) as stopped:
+                                cli.main([str(ledger)])
+                self.assertIn(name, str(stopped.exception.code))
+                github.assert_not_called()
+                cloudflare.assert_not_called()
+                self.assertEqual(list(ledger.iterdir()), [])
 
 
 if __name__ == "__main__":

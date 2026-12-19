@@ -46,24 +46,25 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(prog="count-downloads")
     parser.add_argument("ledger", type=Path)
     parser.add_argument("days", nargs="*")
-    parser.add_argument("--github-only", action="store_true")
     return parser.parse_args(argv)
+
+
+def required_env(name: str) -> str:
+    value = os.environ.get(name, "")
+    if not value:
+        raise SystemExit(f"{name} is not set: the package and site downloads cannot be counted")
+    return value
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
+    zone_id = required_env("CLOUDFLARE_ZONE_ID")
+    token = required_env("CLOUDFLARE_ANALYTICS_TOKEN")
     days_dir = args.ledger / "jours"
     days_dir.mkdir(parents=True, exist_ok=True)
-    if not args.github_only:
-        existing_days = {path.stem for path in days_dir.glob("*.json")}
-        today = datetime.datetime.now(datetime.timezone.utc).date()
-        target_days = args.days or pending_days(existing_days, today)
-        update_cloudflare_days(
-            days_dir,
-            target_days,
-            os.environ["CLOUDFLARE_ZONE_ID"],
-            os.environ["CLOUDFLARE_ANALYTICS_TOKEN"],
-        )
+    existing_days = {path.stem for path in days_dir.glob("*.json")}
+    today = datetime.datetime.now(datetime.timezone.utc).date()
+    update_cloudflare_days(days_dir, args.days or pending_days(existing_days, today), zone_id, token)
     github_path = args.ledger / "github.json"
     existing_github = json.loads(github_path.read_text(encoding="utf-8")) if github_path.exists() else {}
     fetched = fetch_github_releases(os.environ["BOBINE_REPOSITORY"], os.environ.get("GITHUB_TOKEN"))
