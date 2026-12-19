@@ -3,11 +3,10 @@ import io
 import json
 import os
 import tempfile
-import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
-from unittest import mock
+from unittest import TestCase, main, mock
 
 from counters import aggregate, cli, policy, sources
 
@@ -19,7 +18,7 @@ def cf_group(path: str, status: int, count: int, method: str = "GET") -> dict:
     }
 
 
-class PolicyTests(unittest.TestCase):
+class PolicyTests(TestCase):
     def test_signed_and_redirected_channels(self):
         cases = [
             ("/debian/pool/main/b/bobine/bobine_5.2.2_amd64.deb", 200, "apt"),
@@ -80,7 +79,7 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(policy.github_asset_key("V5.2.2", "SHA256SUMS"), "V5.2.2/SHA256SUMS")
 
 
-class AggregateTests(unittest.TestCase):
+class AggregateTests(TestCase):
     def test_summary_avoids_double_counting_and_preserves_deleted_releases(self):
         groups = [
             cf_group("/debian/pool/main/b/bobine/bobine_5.2.2_amd64.deb", 200, 12),
@@ -113,7 +112,7 @@ class AggregateTests(unittest.TestCase):
             self.assertEqual(aggregate.compact_number(value), expected)
 
 
-class SourceAndCliTests(unittest.TestCase):
+class SourceAndCliTests(TestCase):
     def test_retry_policy_and_size_bound(self):
         server_err = urllib.error.HTTPError("https://h/", 502, "bad gateway", {}, None)
         client_err = urllib.error.HTTPError("https://h/", 404, "not found", {}, None)
@@ -163,4 +162,4 @@ class SourceAndCliTests(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    main()
