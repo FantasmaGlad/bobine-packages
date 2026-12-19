@@ -39,17 +39,9 @@ jobs:
           ledger=$(mktemp -d)
           git -C "$ledger" init -q
           git -C "$ledger" remote add origin "https://github.com/$REPO"
-          if git -C "$ledger" fetch -q --depth 1 origin compteurs; then
-            git -C "$ledger" checkout -q -b compteurs FETCH_HEAD
-          else
-            git -C "$ledger" checkout -q --orphan compteurs
-          fi
-          flags=()
-          if [ -z "${CLOUDFLARE_ANALYTICS_TOKEN:-}" ]; then
-            echo "::notice::CLOUDFLARE_ANALYTICS_TOKEN absent, counting GitHub releases only until configured"
-            flags+=(--github-only)
-          fi
-          python3 scripts/count-downloads.py "$ledger" "${flags[@]}"
+          git -C "$ledger" fetch -q --depth 1 origin compteurs
+          git -C "$ledger" checkout -q -b compteurs FETCH_HEAD
+          python3 scripts/count-downloads.py "$ledger"
           git -C "$ledger" add -A
           if git -C "$ledger" diff --cached --quiet; then
             exit 0

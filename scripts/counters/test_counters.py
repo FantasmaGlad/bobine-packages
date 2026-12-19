@@ -3,13 +3,19 @@ import io
 import json
 import os
 import tempfile
-import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
-from unittest import mock
+from unittest import TestCase, main, mock
 
 from counters import aggregate, cli, policy, sources
+
+
+CLI_ENVIRONMENT = {
+    "BOBINE_REPOSITORY": "FantasmaGlad/Bobine",
+    "CLOUDFLARE_ANALYTICS_TOKEN": "token",
+    "CLOUDFLARE_ZONE_ID": "zone",
+}
 
 
 def cf_group(path: str, status: int, count: int, method: str = "GET") -> dict:
@@ -19,7 +25,7 @@ def cf_group(path: str, status: int, count: int, method: str = "GET") -> dict:
     }
 
 
-class PolicyTests(unittest.TestCase):
+class PolicyTests(TestCase):
     def test_signed_and_redirected_channels(self):
         cases = [
             ("/debian/pool/main/b/bobine/bobine_5.2.2_amd64.deb", 200, "apt"),
@@ -80,7 +86,7 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(policy.github_asset_key("V5.2.2", "SHA256SUMS"), "V5.2.2/SHA256SUMS")
 
 
-class AggregateTests(unittest.TestCase):
+class AggregateTests(TestCase):
     def test_summary_avoids_double_counting_and_preserves_deleted_releases(self):
         groups = [
             cf_group("/debian/pool/main/b/bobine/bobine_5.2.2_amd64.deb", 200, 12),
@@ -113,7 +119,7 @@ class AggregateTests(unittest.TestCase):
             self.assertEqual(aggregate.compact_number(value), expected)
 
 
-class SourceAndCliTests(unittest.TestCase):
+class SourceAndCliTests(TestCase):
     def test_retry_policy_and_size_bound(self):
         server_err = urllib.error.HTTPError("https://h/", 502, "bad gateway", {}, None)
         client_err = urllib.error.HTTPError("https://h/", 404, "not found", {}, None)
@@ -154,13 +160,29 @@ class SourceAndCliTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             ledger = Path(tmp)
             with mock.patch.object(cli, "fetch_github_releases", return_value=counts):
-                with mock.patch.dict(os.environ, {"BOBINE_REPOSITORY": "FantasmaGlad/Bobine"}, clear=False):
-                    self.assertEqual(cli.main([str(ledger), "--github-only"]), 0)
+                with mock.patch.object(cli, "fetch_cloudflare_day", return_value=[]):
+                    with mock.patch.dict(os.environ, CLI_ENVIRONMENT, clear=False):
+                        self.assertEqual(cli.main([str(ledger), "2026-11-28"]), 0)
             data = json.loads((ledger / "telechargements.json").read_text(encoding="utf-8"))
             self.assertEqual(data["raw"], 60)
             self.assertEqual(data["total"], 14)
             self.assertEqual(json.loads((ledger / "raw.json").read_text(encoding="utf-8"))["message"], "60")
 
+    def test_a_missing_cloudflare_setting_stops_the_count(self):
+        for name in ("CLOUDFLARE_ANALYTICS_TOKEN", "CLOUDFLARE_ZONE_ID"):
+            with tempfile.TemporaryDirectory() as tmp:
+                ledger = Path(tmp)
+                environment = {**CLI_ENVIRONMENT, name: ""}
+                with mock.patch.object(cli, "fetch_github_releases") as github:
+                    with mock.patch.object(cli, "fetch_cloudflare_day") as cloudflare:
+                        with mock.patch.dict(os.environ, environment, clear=False):
+                            with self.assertRaises(SystemExit) as stopped:
+                                cli.main([str(ledger)])
+                self.assertIn(name, str(stopped.exception.code))
+                github.assert_not_called()
+                cloudflare.assert_not_called()
+                self.assertEqual(list(ledger.iterdir()), [])
+
 
 if __name__ == "__main__":
-    unittest.main()
+    main()
