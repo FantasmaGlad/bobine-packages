@@ -1,13 +1,12 @@
 name: Mirror
 
-# Refs moved with the workflow token start no workflow: the schedule catches them.
-# The gh-pages history exceeds the 10 GiB GitLab project limit: its current tree is copied as one commit.
 on:
   push:
-    branches-ignore: [gh-pages]
+    branches:
+      - main
   delete:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -18,36 +17,10 @@ concurrency:
 
 jobs:
   gitlab:
-    name: Copy to GitLab
-    if: github.repository_owner == 'FantasmaGlad' && github.actor != 'dependabot[bot]'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    if: github.repository_owner == 'FantasmaGlad' && github.actor != 'dependabot[bot]' && github.ref == 'refs/heads/main'
+    uses: FantasmaGlad/bobine-collaboration/.github/workflows/gitlab-mirror.yml@a21786cf3d83f3293e6ced38b562a299424ec9fe
+    with:
+      pages-snapshot: true
     permissions: {}
-    environment:
-      name: gitlab-mirror
-      deployment: false
-    steps:
-      - name: Copy branches, tags and the current gh-pages tree
-        env:
-          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
-          GIT_CONFIG_COUNT: "1"
-          GIT_CONFIG_KEY_0: credential.https://gitlab.com.helper
-          GIT_CONFIG_VALUE_0: '!f() { echo username=oauth2; echo "password=${GITLAB_TOKEN}"; }; f'
-          REPOSITORY: ${{ github.event.repository.name }}
-        run: |
-          set -euo pipefail
-          git init --bare --quiet repository.git
-          git -C repository.git fetch --quiet "https://github.com/${GITHUB_REPOSITORY}.git" \
-            '+refs/heads/*:refs/heads/*' '^refs/heads/gh-pages' '+refs/tags/*:refs/tags/*'
-          git init --bare --quiet pages.git
-          git -C pages.git fetch --quiet --depth 1 "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/gh-pages
-          pages=$(git -C pages.git rev-parse FETCH_HEAD)
-          date=$(git -C pages.git log -1 --format=%cI "$pages")
-          snapshot=$(GIT_AUTHOR_NAME="github-actions[bot]" GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com" \
-            GIT_COMMITTER_NAME="github-actions[bot]" GIT_COMMITTER_EMAIL="41898282+github-actions[bot]@users.noreply.github.com" \
-            GIT_AUTHOR_DATE="$date" GIT_COMMITTER_DATE="$date" \
-            git -C pages.git commit-tree "$pages^{tree}" -m "chore(pages): copy the gh-pages tree of $pages")
-          git -C pages.git update-ref refs/heads/gh-pages "$snapshot"
-          git -C repository.git fetch --quiet ../pages.git '+refs/heads/gh-pages:refs/heads/gh-pages'
-          git -C repository.git push --prune "https://gitlab.com/FantasmaGlad/${REPOSITORY}.git" \
-            '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'
+    secrets:
+      GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
