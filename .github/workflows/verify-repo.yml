@@ -196,7 +196,8 @@ jobs:
         run: |
           git rm -rq --ignore-unmatch -- pong fr/pong icons assets/channels og-image.webp logo_bobine_entier.png \
             assets/pong.css assets/pong.js assets/site.js assets/NOTICE.md assets/branding-source.json \
-            assets/bobine-controls.css assets/bobine-themes.json assets/bobine-tokens.css
+            assets/bobine-controls.css assets/bobine-themes.json assets/bobine-tokens.css \
+            LICENSE README.md README.fr.md
       - name: Publish without replacing package binaries
         working-directory: published
         env:
