@@ -5,8 +5,8 @@ Origin: Bobine
 Label: Bobine
 Suite: canary
 Codename: canary
-Date: Mon, 14 Dec 2026 21:00:16 UTC
-Valid-Until: Wed, 13 Jan 2027 21:00:16 UTC
+Date: Mon, 21 Dec 2026 11:55:23 UTC
+Valid-Until: Wed, 20 Jan 2027 11:55:23 UTC
 Architectures: amd64 arm64
 Components: main
 Description: Depot officiel Bobine - Canal Canary (Rolling)
@@ -33,17 +33,17 @@ SHA256:
  77893804462ad43e40f09d55233a09b9c2c34ffda73f003a14da0ce0cd92654c 141 main/binary-arm64/Release
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEElBtvUmpyWfRpTPS8G10YqXb6rRUFAmsgWOAACgkQG10YqXb6
-rRX5pg//bxyGkmuSwBH3qin0mvxXvJ2bTfrHp7t6p9Z+Yvjg3MGpKmYPIhfwRI9i
-ESvknxhqEgdnaILtQ9R7oNAm7noYk2BP2vi5rHezZEZL/TDRkDx19KSseAW/Apco
-vjrZ5Q3sbL5T+SZRuaw3tITs1T7YAWuLIIIzqCI0mOJ34Ulfgn1IJZU+Pm+W9ETN
-24fuDilv43i77FwKH1TEk3w0R/tHpkalMcXpxPtGHufFZ+BDSNVbafW2UPkPQcKo
-Rvo5q10U3fWtg1R96hpf0/q/HRcIUMeZXcXnlC8vbvone+dXXb3sDhEfx1ViIxb1
-Ep7DahjFzn24oZNS7sQzX3ps1OB9fj0R57E1HzZ40AiWvstzfaX0s/bapR+llhhb
-rBm1E/OkIpeQyv29Z+TpvHcBBPiX9/rxsxW0tPluw3IHLIVIS9qr0bnnG9FPsR93
-ISx5ztgjWA1yWOrOQphY+iIjwcZzBlJrGoY7/VapYGxUQRp7ZTFuiHfy45Sj3qrs
-c0OYq8kfn60pGG5BsbOwY5+QL6p8Wqgm2sovxDthWWk+v7L0y2Zo+l0Ts2mNY7gi
-YOfk2/Mvs7eh2lpQr5QjGBOtUlzp/94tuyVPAiNS49j8y32hZkkC+BLy5WjGd4l9
-uFJ2NedP+Md8Up7l83i14EAbcMYQ3wEkYltJFUkBDhTBCm3SP3U=
-=1DTf
+iQIzBAEBCgAdFiEElBtvUmpyWfRpTPS8G10YqXb6rRUFAmspE6sACgkQG10YqXb6
+rRVd+w//dP+cb5IFZB/9R2HDmwltB+rxVfqbD3j8d7rq4ufGQvFmSSDxHxBJbjQp
+eOmBHhewpSf9rF0ePp0E8zuTM27mdSqhC1uv9eu+XumW9C6IxbhTwGAi7ydla6Y0
+b5iOunIeEMUh1rbKmn/9dHbRspGA1VyWue/u/fmNX97NkClFY6Aghrn2zL5i3bQ8
+B/u8WORSbcUZtMHUxtO+4yzHp0j4cC0rh+p/TwWW/dikhdldCCyydzb37zfYSRmJ
+FvRUyC1Qei/Pyp+h9T0Gu69f6/V1GxrlmlWB2sBcu5dQ8tDRijXFeUr3uVQxbnrg
+hVrZYVAeCiWmZ8FzQpefipB0pZycfubStgJx9bfzwzvJMecK4+M/Yhb83/s+RDAH
+Peg58WJWSOmCXX5ItnSKHzsfkSj4LIuf1Su7f71GVljkoovqVv/09VTgTpVa2V9V
+pRzMzXe0Xm4zHrs8WzAhyyPGahQPyIjUUmdIUVj7cb/2dJHonsdtyT9VFdQx3leJ
+VFsLx98sr5NuHMlxmpwadFYMkhSbSU7YkLKUKduvUb8m6Hj3GR4Yn5QkSN7XBRiX
+WY5GLzPkmmeYBI28XHh/brgSTHIOYtDccWH9e5mBSZJ/R7rOLG7rP1e+UtQECqy/
+O10y+vqgbFu0cXL24wmjC8iWYPNj3WPkMip2NfB5qGV6JEtPk4c=
+=T31G
 -----END PGP SIGNATURE-----

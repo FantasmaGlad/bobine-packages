@@ -2,8 +2,8 @@ Origin: Bobine
 Label: Bobine
 Suite: stable
 Codename: stable
-Date: Mon, 14 Dec 2026 21:00:16 UTC
-Valid-Until: Tue, 14 Dec 2027 21:00:16 UTC
+Date: Mon, 21 Dec 2026 11:55:23 UTC
+Valid-Until: Tue, 21 Dec 2027 11:55:23 UTC
 Architectures: amd64 arm64
 Components: main
 Description: Depot officiel Bobine - Canal Stable

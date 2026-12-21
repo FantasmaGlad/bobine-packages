@@ -5,8 +5,8 @@ Origin: Bobine
 Label: Bobine
 Suite: stable
 Codename: stable
-Date: Mon, 14 Dec 2026 21:00:16 UTC
-Valid-Until: Tue, 14 Dec 2027 21:00:16 UTC
+Date: Mon, 21 Dec 2026 11:55:23 UTC
+Valid-Until: Tue, 21 Dec 2027 11:55:23 UTC
 Architectures: amd64 arm64
 Components: main
 Description: Depot officiel Bobine - Canal Stable
@@ -33,17 +33,17 @@ SHA256:
  bb3e672fd2679a5a4269d88688b17af0afa162ecdeef0b7864f22b0dde009a6f 131 main/binary-arm64/Release
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEElBtvUmpyWfRpTPS8G10YqXb6rRUFAmsgWOAACgkQG10YqXb6
-rRVWgxAAoN/mgEwOyJGx09V0F1KZbnZtb/xuDV8Q0p+T+WaOOju3eSIaPxMheBQb
-41S6uWlSkPlwWPn1RaS/9o9cLqWcic6EMU3ZYapI5TTemvx+dXcjgB6Gpx8ZLAAm
-REeUyxswo9YF9T5KJ+YjfDiE6ZQR99f/LhPAbgIkNUKmEFezoWQv47+zI1tWhks8
-pPn/138PT4OKVz49rh5O12x/6sQSwyxu2T8vCuw41rjZYCsT5ht1GJjFxx3rBw+I
-iTKaajSSqJRdPZLhsERCa/x2gOuU70t1Z210PvFAIJ5lnzGEjN91KFp+nEMHs/dt
-08HVC2lnZxEoJQl0jYQipVtnT+tdJV75GFWFOFGIJWmrQyrYoEU8Wa1GFTAuhjGC
-Twu3UMsFoXRi6YzykA6cFsAh4FqFEgYb2uCFPCe1FUXXTyA4xiMYJqocEDUPSo31
-Mx/KpZtIxfCMp5Gk3L2HYDgqQRO4WARJHPf6XWJolvwbHu2hwYrmmUw+VZrx7EXZ
-XUww2FibD4oq2/oXO05pWEEPlk1IadluGZ3Uxi5K03GOrf8zhxI/hWlltnXBa9RU
-nMbO2Gv+EWBf0AHnJ8cjZ4fAnOr3hB2KScDxz4x6dv3pH4XXTSgxeIO/qoWAKNEJ
-CKMwlW06aL+pTBP1seqDbMvlnIUMttMxQsrkNXsguJng7XRzCZQ=
-=mjv2
+iQIzBAEBCgAdFiEElBtvUmpyWfRpTPS8G10YqXb6rRUFAmspE6sACgkQG10YqXb6
+rRWruw//VFHQ8DNfBgzxihNmFwHMUIQ6xZQyjO4ZxG95k8KGNTQ6R9iDenbzmYm3
+I+nmU89uo7uoHYa1vhOyMWxz+UVTGk/n5i4RbjclrR8rfCZAwSMaoVKe9rB4cWLV
+XNOYss7WYusqlEzC3a8yMqIoqlWIrZ9Y+1IjlVb/hcFuIDV5Yy+EqwSIDrwc9LWK
+KMScPXRg1s2vrYPgbxrPnhFxtO6c1gJtl5hyaYz8aDxqEKjqlnHNbDdteg4NiTRe
+XCoa7yWIRplKIqHkdKYXmL7p1bkyaCjd37/0V+JpIRocWrSBiG2yDB/Yvw2y+sbG
+eR8Zl2tIBB+AkHCghKSibtzGUXoekIJGYg0rpP1TZp63+5URtCutH9ZMyptvGfld
+N5+ZDsQasAX+tY18lUFt5yaj43m4M4nA3vy1Qy2nbUp8YjCF+MlpveH1rXknz3d+
+duntEEhZXZKi6dFn3qmjPowvHcyMCfqasTf8hraypCMPJBT6vG6UxQ8WTRlKdBMb
+lV4nhk4x2GuSTo3IBeLXN2Gz1KbtdFlDhoCFOzFSLQTIZVcVkhJ55kuV8pfOKpsL
+Nq7AGwqlMzVYy0xRu9BwNV/HvWVtv/reKUwCSWgziug6Lg46vfZ4mrHzXDmgFwid
+sO21TzLDeX1BUHXkICf9X3c4qyWXBAChU3/MqATxM/s7J4rt+/4=
+=u4BV
 -----END PGP SIGNATURE-----
