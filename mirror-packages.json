@@ -1,23 +1,23 @@
 {
-  "verified_at": 1797854124,
+  "verified_at": 1797968052,
   "versions": {
     "apt/stable/amd64": [
-      "7.1.0"
+      "7.1.1"
     ],
     "apt/stable/arm64": [
-      "7.1.0"
+      "7.1.1"
     ],
     "dnf/stable/x86_64": [
-      "7.1.0-1"
+      "7.1.1-1"
     ],
     "pacman/stable/x86_64": [
-      "7.1.0-1"
+      "7.1.1-1"
     ],
     "dnf/stable/aarch64": [
-      "7.1.0-1"
+      "7.1.1-1"
     ],
     "pacman/stable/aarch64": [
-      "7.1.0-1"
+      "7.1.1-1"
     ],
     "apt/beta/amd64": [
       "7.0.1~1.beta.1932"
