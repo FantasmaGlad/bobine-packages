@@ -22,6 +22,12 @@
   <a href="https://github.com/FantasmaGlad/bobine-packages/actions/workflows/verify-repo.yml"><img src="https://github.com/FantasmaGlad/bobine-packages/actions/workflows/verify-repo.yml/badge.svg?branch=main" alt="Verify"></a>
 </p>
 
+## What it does
+
+This repository publishes [packages.bobine.fit](https://packages.bobine.fit), which installs Bobine on Linux and keeps it up to date with the rest of the system: Debian and Ubuntu, Fedora and RHEL, Arch Linux.
+
+The packages are built and signed with each release of Bobine. This repository verifies the signatures and the checksums of what is published, builds the pages of the portal and counts the downloads once a day.
+
 ## Install
 
 Commands for Debian, Ubuntu, Fedora, RHEL and Arch Linux:
