@@ -1,6 +1,6 @@
 # Paquets Linux Bobine
 
-> Dépôts de paquets signés pour Bobine, logiciel libre (AGPL-3.0) de diffusion vidéo et audio pour les salles de sport.
+> Dépôts de paquets signés pour Bobine, logiciel libre de diffusion vidéo et audio pour les salles de sport.
 
 English : https://packages.bobine.fit/llms.txt
 
