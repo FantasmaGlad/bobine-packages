@@ -1,6 +1,6 @@
 # Bobine Linux packages
 
-> Signed package repositories for Bobine, free software (AGPL-3.0) for video and audio playout in gyms.
+> Signed package repositories for Bobine, free software for video and audio playout in gyms.
 
 Français: https://packages.bobine.fit/fr/llms.txt
 

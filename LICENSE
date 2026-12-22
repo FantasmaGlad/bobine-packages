@@ -1,178 +1,21 @@
-LICENCE DE CONSULTATION - TOUS DROITS RÉSERVÉS
-VIEW-ONLY LICENSE - ALL RIGHTS RESERVED
+MIT License
 
-Copyright (c) 2026 Bobine. Tous droits réservés. / All rights reserved.
+Copyright (c) 2026 FantasmaGlad
 
-Ce dépôt (le « Dépôt ») contient le code source, les scripts, les textes, les
-images et la documentation du portail https://packages.bobine.fit et de ses
-dépôts de paquets. Il est publié pour être LU, et uniquement pour cela. Ce
-n'est pas un logiciel libre ni un logiciel open source.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-La version française de cette licence fait foi. Une traduction anglaise suit.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-
-=========================================================================
-VERSION FRANÇAISE
-=========================================================================
-
-1. Droit accordé
-
-   Vous pouvez consulter et lire le Dépôt, en ligne sur GitHub, à titre
-   personnel et à des fins de lecture, d'information ou d'évaluation du
-   travail réalisé.
-
-   Vous pouvez aussi installer et mettre à jour Bobine depuis les dépôts
-   publiés sur https://packages.bobine.fit (APT, DNF, pacman), avec la clé
-   publique qui y est publiée, comme le décrivent ses instructions. Les paquets
-   ainsi installés sont régis par la licence du logiciel Bobine (point 6).
-
-2. Ce qui est interdit
-
-   Sans autorisation écrite préalable de Bobine, il est interdit de :
-
-   a) copier, reproduire ou télécharger le Dépôt, en tout ou en partie, autrement
-      que ce qui est strictement nécessaire à sa lecture ;
-   b) utiliser le Dépôt : l'exécuter, le compiler, le déployer, l'héberger, le
-      mettre en ligne, l'intégrer à un autre projet ou en tirer un service ;
-   c) modifier, adapter, traduire ou créer une oeuvre dérivée du Dépôt ;
-   d) distribuer, publier, communiquer au public, prêter, louer, vendre ou
-      sous-licencier le Dépôt, en tout ou en partie ;
-   e) reprendre le nom, l'identité visuelle, les textes, la structure ou le
-      design du Dépôt pour un autre site ou produit, ni créer une confusion avec
-      Bobine, bobine.fit ou packages.bobine.fit ;
-   f) retirer ou modifier les mentions de droits d'auteur et de propriété.
-
-   Rendre une copie accessible à d'autres n'est pas permis, même gratuitement.
-
-3. Conditions d'utilisation de GitHub
-
-   Les droits que les conditions d'utilisation de GitHub accordent aux
-   utilisateurs de la plateforme (consultation, copie au sein de GitHub dans
-   la mesure où elles l'imposent) subsistent uniquement dans cette mesure. Ils
-   ne donnent aucun droit d'utiliser le Dépôt hors de GitHub.
-
-4. Recherche de vulnérabilités
-
-   La recherche de failles menée de bonne foi, dans le périmètre et selon les
-   règles de la politique publiée sur https://bobine.fit/fr/securite,
-   n'est pas une violation de la présente licence.
-
-5. Éléments tiers
-
-   Le Dépôt contient ou utilise des éléments qui n'appartiennent pas à Bobine
-   (bibliothèques, décodeurs, marques, logos, images de produits). Ils restent
-   soumis à leurs propres licences et à leurs propres titulaires ; la présente
-   licence ne leur donne ni ne leur retire aucun droit. Voir NOTICE.md.
-
-6. Le logiciel Bobine
-
-   Le logiciel Bobine (dépôt https://github.com/FantasmaGlad/Bobine) est un
-   projet distinct, diffusé sous sa propre licence (GNU AGPL-3.0). La présente
-   licence ne s'applique pas à lui, et sa licence ne s'applique pas à ce Dépôt.
-
-7. Contributions
-
-   Une contribution n'est acceptée qu'avec l'accord écrit de Bobine, qui en
-   précise les conditions, dont la cession des droits sur la contribution.
-
-8. Absence de garantie
-
-   Le Dépôt est fourni « en l'état », sans garantie d'aucune sorte, expresse ou
-   implicite. Bobine n'est responsable d'aucun dommage résultant de sa lecture
-   ou de son utilisation non autorisée.
-
-9. Fin
-
-   Toute violation de la présente licence met fin immédiatement au droit de
-   consultation accordé au point 1, sans préjudice des autres recours.
-
-10. Droit applicable
-
-    La présente licence est régie par le droit français.
-
-11. Autorisation
-
-    Pour toute autre utilisation, écrivez à contact@bobine.fit en décrivant
-    l'usage envisagé. Une autorisation n'est valable que si elle est écrite.
-
-
-=========================================================================
-ENGLISH VERSION (courtesy translation)
-=========================================================================
-
-1. Permission granted
-
-   You may view and read the Repository, online on GitHub, for personal purposes:
-   reading, information, or evaluating the work.
-
-   You may also install and update Bobine from the repositories published at
-   https://packages.bobine.fit (APT, DNF, pacman), with the public key
-   published there, as its instructions describe. Packages installed this way
-   are governed by the license of the Bobine software (section 6).
-
-2. What is prohibited
-
-   Without prior written permission from Bobine, you may not:
-
-   a) copy, reproduce or download the Repository, in whole or in part, beyond what is
-      strictly necessary to read it;
-   b) use the Repository: run it, build it, deploy it, host it, put it online,
-      integrate it into another project or derive a service from it;
-   c) modify, adapt, translate or create a derivative work of the Repository;
-   d) distribute, publish, communicate to the public, lend, rent, sell or
-      sublicense the Repository, in whole or in part;
-   e) reuse the name, visual identity, texts, structure or design of the Repository
-      for another site or product, or create confusion with Bobine,
-      bobine.fit or packages.bobine.fit;
-   f) remove or alter copyright and ownership notices.
-
-   Making a copy available to others is not permitted, even free of charge.
-
-3. GitHub terms of service
-
-   The rights that GitHub's terms of service grant to users of the platform
-   (viewing, copying within GitHub to the extent those terms require) remain
-   only to that extent. They give no right to use the Repository outside GitHub.
-
-4. Vulnerability research
-
-   Good-faith security research within the scope and rules published at
-   https://bobine.fit/en/securite is not a violation of this license.
-
-5. Third-party components
-
-   The Repository contains or uses components that do not belong to Bobine
-   (libraries, decoders, trademarks, logos, product images). They remain subject
-   to their own licenses and owners; this license neither grants nor removes
-   any right on them. See NOTICE.md.
-
-6. The Bobine software
-
-   The Bobine software (https://github.com/FantasmaGlad/Bobine) is a separate
-   project released under its own license (GNU AGPL-3.0). This license does not
-   apply to it, and its license does not apply to this Repository.
-
-7. Contributions
-
-   A contribution is accepted only with Bobine's written agreement, which
-   sets its terms, including the assignment of rights in the contribution.
-
-8. No warranty
-
-   The Repository is provided "as is", without warranty of any kind, express or
-   implied. Bobine is not liable for any damage resulting from its reading or
-   from unauthorized use.
-
-9. Termination
-
-   Any violation of this license immediately ends the right to view granted in
-   section 1, without prejudice to other remedies.
-
-10. Governing law
-
-    This license is governed by French law.
-
-11. Permission
-
-    For any other use, write to contact@bobine.fit describing the intended use.
-    A permission is valid only if written.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

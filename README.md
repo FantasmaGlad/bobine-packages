@@ -42,7 +42,7 @@ B77D 96D7 2F84 F36A CAA3  F872 9CBF 497D 829E E15A
 
 ## License
 
-View-only, all rights reserved: [LICENSE](LICENSE).
+[MIT](LICENSE). The Bobine name and logos are not licensed: [NOTICE.md](https://github.com/FantasmaGlad/Bobine/blob/main/docs/NOTICE.md#name-and-logos).
 
 Report a vulnerability as described in [SECURITY.md](docs/SECURITY.md). Contributions: [CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
